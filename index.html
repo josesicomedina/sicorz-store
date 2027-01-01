@@ -1236,7 +1236,7 @@ function triggerPkgDownload(d){
 function startDownload(it,opts){
   opts=opts||{};
   var d=state.downloads[it.id];
-  if(d&&d.state==="descarga-iniciada"){
+  if(d&&(d.state==="descarga-iniciada"||d.state==="resolviendo-enlace")){
     if(!opts.silent) toast("Comprueba las descargas del navegador para "+it.name);
     if(!opts.noGoto) gotoCat("descargas");
     return;
@@ -1264,9 +1264,9 @@ function renderDownloads(){
   $("heroDlCount").textContent=ids.length?("("+ids.length+")"):"";
   $("dlEmpty").style.display=ids.length?"none":"";
   $("dlModeNote").innerHTML="Modo actual: <b>"+(state.settings.mode==="manual"
-    ?"✋ Manual</b> — descarga de GitHub Releases (o fuente oficial) y tú instalas en Package Installer."
-    :"⚡ Automática</b> — descarga de GitHub Releases (o fuente oficial) e instala vía GoldHEN RPI.")
-    +" La instalación automática no se marca como completada: requiere integrar y verificar un receptor RPI compatible.";
+    ?"✋ Manual</b> — descarga real en el navegador; después instala desde Package Installer."
+    :"⚡ Descarga</b> — archivo real en el navegador; instalación automática aún no conectada.")
+    +" No se informa de una instalación completada: esta versión solo inicia la descarga real del archivo.";
   $("dlList").innerHTML=ids.map(function(id){
     var d=state.downloads[id], it=d.item, pct=Math.round(d.progress);
     var label={ "en cola":"En cola…",
