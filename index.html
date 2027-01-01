@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#070b16">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sicorz-theme")==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<link rel="icon" href="data:,">
+<title>SICORZ STORE · PS4 Jailbreak 14.05</title>
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1224; --panel:#111a30; --panel2:#16223f; --line:#24345c;
+  --text:#eef3ff; --muted:#9fb0d0; --blue:#2f7bff; --cyan:#35d3ff; --green:#2ee6a8;
+  --amber:#ffc857; --red:#ff6b7a; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(47,123,255,.35),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(53,211,255,.16),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg));
+  color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:8px}
+
+/* ===== Barra superior estilo consola ===== */
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(7,11,22,.82);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}
+.logo-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,var(--blue),#7a3cff);box-shadow:0 6px 22px rgba(47,123,255,.45)}
+.logo small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.fw-badge{background:rgba(46,230,168,.14);color:var(--green);border:1px solid rgba(46,230,168,.45);
+  padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.search{flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.search input{flex:1;min-width:0;width:100%;background:none;border:0;outline:none;height:42px;color:var(--text)}
+.search input::placeholder{color:var(--muted)}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(135deg,#ff8a3c,#ff3c78)}
+.clock{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+
+.wrap{max-width:1240px;margin:auto;padding:22px 18px 90px}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;
+  padding:34px 30px;background:
+  radial-gradient(560px 300px at 88% 0%,rgba(122,60,255,.5),transparent 65%),
+  radial-gradient(480px 280px at 0% 110%,rgba(53,211,255,.35),transparent 60%),
+  linear-gradient(120deg,#101d3d,#0a1230)}
+.hero .kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+.hero h1{margin:10px 0 10px;font-size:clamp(30px,5.4vw,52px);line-height:1.05;max-width:15ch}
+.hero p{color:#c7d4f2;max-width:62ch;margin:0 0 20px;font-size:17px;line-height:1.55}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:11px 22px;
+  font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.btn:hover{border-color:var(--cyan)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#7a3cff);border-color:transparent;
+  box-shadow:0 8px 26px rgba(47,123,255,.4)}
+.btn-green{background:linear-gradient(135deg,#0fbf8a,#0a8f6d);border-color:transparent}
+.btn-ghost{background:rgba(255,255,255,.06)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.hero-stats b{font-size:24px;display:block}
+.hero-stats span{color:var(--muted);font-size:13px}
+
+/* ===== Pestañas ===== */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+.tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 20px;font-weight:700}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--blue),#7a3cff);border-color:transparent}
+.tab .count{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 8px;margin-left:7px;font-size:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}
+.toolbar h2{margin:0;font-size:24px}
+.toolbar .sub{color:var(--muted);margin:3px 0 0;font-size:14px}
+select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:42px}
+
+/* ===== Tarjetas ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-within{transform:translateY(-3px);border-color:var(--cyan)}
+.cover{height:132px;position:relative;display:grid;place-items:center;overflow:hidden}
+.cover .glyph{font-size:52px;font-weight:900;color:rgba(255,255,255,.92);text-shadow:0 6px 24px rgba(0,0,0,.45);letter-spacing:-.02em}
+.cover .shapes{position:absolute;inset:0;opacity:.35;font-size:22px;color:#fff}
+.cover .shapes i{position:absolute;font-style:normal}
+.badge{position:absolute;top:10px;left:10px;background:rgba(4,8,18,.72);border:1px solid rgba(255,255,255,.25);
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.badge.game{color:var(--amber)} .badge.app{color:var(--cyan)}
+.installed-tag{position:absolute;top:10px;right:10px;background:rgba(15,191,138,.9);color:#04241a;
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body h3{margin:0;font-size:18px}
+.author{color:var(--cyan);font-size:13px;font-weight:700}
+.desc{color:var(--muted);font-size:14px;line-height:1.5;margin:0;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.meta span{border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.card-actions{display:flex;gap:8px;padding:0 16px 16px}
+.card-actions .btn{flex:1;justify-content:center;padding:10px 8px;font-size:14.5px}
+.icon-btn{flex:0 0 46px !important;padding:10px 0 !important}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:38px 22px;text-align:center;color:var(--muted)}
+
+/* ===== Secciones ===== */
+section.block{margin-top:44px}
+section.block>h2{font-size:26px;margin:0 0 6px}
+section.block>.sub{color:var(--muted);margin:0 0 18px;max-width:75ch;line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+
+/* Descargas */
+.dl-item{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dl-item:last-child{border-bottom:0}
+.dl-ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px;flex:0 0 auto}
+.dl-main{flex:1;min-width:220px}
+.dl-main b{display:block}
+.dl-state{color:var(--muted);font-size:13.5px;margin-top:2px}
+.dl-state .ok{color:var(--green);font-weight:800}
+.dl-state .err{color:var(--red);font-weight:800}
+.bar{height:9px;background:#0a1122;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .35s}
+.bar.done i{background:linear-gradient(90deg,#0fbf8a,var(--green))}
+.bar.error i{background:var(--red)}
+.dl-actions{display:flex;gap:8px}
+.dl-actions .btn{padding:9px 16px;font-size:14px}
+.conn{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:700}
+.field input{background:#0a1122;border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px;color:var(--text)}
+.note{color:var(--muted);font-size:14px;line-height:1.6}
+.note b{color:var(--text)}
+
+/* Roadmap PKG */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+  background:var(--panel2);border:1px solid var(--line);margin-bottom:12px}
+.step.done .n{background:linear-gradient(135deg,#0fbf8a,#0a8f6d);border-color:transparent}
+.step.now{border-color:var(--cyan)}
+.step h3{margin:0 0 6px;font-size:16.5px}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.step .tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.step.now .tag{color:var(--cyan)}
+
+/* Añadir al catálogo */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.form-grid .field input,.form-grid .field select{background:#0a1122}
+.toast{position:fixed;left:50%;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,20px);background:#0e2a22;border:1px solid var(--green);color:#d9fff1;
+  padding:13px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Barra de mando */
+.padbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(7,11,22,.9);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:10px 18px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.padbar-in{max-width:1240px;margin:auto;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.padbar b{color:var(--text)}
+.sym{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);
+  font-size:11px;margin-right:6px;vertical-align:-6px;color:var(--text)}
+.sym.x{border-color:var(--cyan);color:var(--cyan)} .sym.o{border-color:var(--red);color:var(--red)}
+.sym.t{border-color:var(--green);color:var(--green)} .sym.s{border-color:#e88bd0;color:#e88bd0}
+
+/* Ficha modal */
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;
+  padding:0;max-width:560px;width:calc(100vw - 32px);max-height:88vh}
+dialog::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(4px)}
+.modal-cover{height:170px;display:grid;place-items:center;position:relative}
+.modal-cover .glyph{font-size:70px;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.modal-body{padding:22px 24px 26px}
+.modal-body h3{margin:0 0 4px;font-size:25px}
+.modal-body .desc{margin:12px 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.kv div{background:#0a1122;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.kv span{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.kv b{font-size:15px}
+ol.install-steps{color:var(--muted);line-height:1.7;padding-left:20px;margin:8px 0 18px}
+ol.install-steps b{color:var(--text)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;justify-content:center}
+.close-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(4,8,18,.7);font-size:17px}
+footer{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:640px){
+  .hero{padding:26px 20px}.clock{display:none}
+  .search{flex:1 1 100%;order:4}
+  .padbar-in{gap:14px;font-size:12.5px;flex-wrap:nowrap;justify-content:space-between}
+  .padbar-in span:last-child{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .cover{height:104px}.cover .glyph{font-size:38px}
+  .card-body{padding:12px}.card-actions{padding:0 12px 12px;flex-direction:column}
+  .icon-btn{flex:1 !important}
+  .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (max-width:400px){.grid{grid-template-columns:1fr}}
+.mainmenu{position:sticky;top:63px;z-index:39;background:rgba(7,11,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mainmenu-in{max-width:1240px;margin:auto;display:flex;gap:8px;padding:9px 18px;overflow-x:auto;scrollbar-width:none}
+.mainmenu-in::-webkit-scrollbar{display:none}
+.menu-item{flex:0 0 auto;border:1px solid transparent;background:none;border-radius:999px;padding:9px 17px;font-weight:800;color:var(--muted);white-space:nowrap}
+.menu-item:hover{color:var(--text);border-color:var(--line)}
+.menu-item[aria-current="page"]{background:linear-gradient(135deg,var(--blue),#7a3cff);color:#fff}
+.menu-item .count{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 8px;margin-left:7px;font-size:12px}
+.search{border-width:2px}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(53,211,255,.18)}
+.search-clear{flex:0 0 auto;width:34px;height:34px;min-height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.1);font-weight:900}
+.search-kbd{flex:0 0 auto;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 4px}
+.cat-card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text)}
+.cat-card:hover,.cat-card[aria-pressed="true"]{border-color:var(--cyan)}
+.cat-card b{display:block;font-size:16px;margin-bottom:4px}
+.cat-card span{color:var(--muted);font-size:13px}
+.results-info{color:var(--muted);font-size:14px;margin:0}
+.badge.new{left:auto;right:10px;color:var(--green)}
+.installed-tag{top:42px}
+@media (max-width:640px){.mainmenu{top:118px}.search-kbd{display:none}.catgrid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+/* ===== Carril lateral desplazable con L1 / R1 ===== */
+.rail-shell{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px 2px}
+.shoulder{flex:0 0 auto;min-width:68px;height:48px;padding:0 12px;border-radius:14px 14px 18px 18px;
+  border:1px solid var(--line);background:linear-gradient(180deg,#22335e,#101a33);color:var(--text);
+  font-weight:900;letter-spacing:.1em;font-size:16px;
+  box-shadow:0 5px 0 #05080f,inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .12s,box-shadow .12s,border-color .12s,color .12s}
+.shoulder:hover{border-color:var(--cyan)}
+.shoulder:active,.shoulder.pressed{transform:translateY(4px);color:var(--cyan);border-color:var(--cyan);
+  box-shadow:0 1px 0 #05080f,inset 0 1px 0 rgba(255,255,255,.22),0 0 18px rgba(53,211,255,.35)}
+.rail-viewport{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.rail-viewport::-webkit-scrollbar{display:none}
+.rail-track{display:flex;gap:8px;padding:9px 34px;width:max-content}
+.menu-item{font-size:15px;padding:11px 18px;opacity:.52;transform:scale(.93);
+  border:1px solid var(--line);background:rgba(17,26,48,.75);
+  transition:transform .25s cubic-bezier(.2,.8,.25,1),opacity .25s,border-color .25s,box-shadow .25s}
+.menu-item:hover{opacity:.92}
+.menu-item[aria-current="page"]{opacity:1;transform:scale(1.08);
+  box-shadow:0 10px 28px rgba(47,123,255,.5)}
+.menu-item:focus-visible{opacity:1;outline:3px solid var(--cyan);outline-offset:2px}
+.rail-status{max-width:1240px;margin:auto;padding:1px 18px 9px;display:flex;
+  justify-content:space-between;gap:14px;color:var(--muted);font-size:12.5px}
+#railPos{color:var(--cyan);font-weight:800;white-space:nowrap}
+@keyframes enterNext{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes enterPrev{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+.enter-next{animation:enterNext .38s cubic-bezier(.2,.8,.25,1)}
+.enter-prev{animation:enterPrev .38s cubic-bezier(.2,.8,.25,1)}
+.card:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-color:var(--cyan);
+  transform:translateY(-3px) scale(1.015)}
+#catalogo{scroll-margin-top:160px}
+section.block{scroll-margin-top:160px}
+@media (max-width:640px){
+  .rail-shell{gap:6px;padding:6px 8px 0}
+  .shoulder{min-width:54px;height:46px;padding:0 6px;font-size:15px}
+  .rail-track{padding:8px 24px}
+  .menu-item{padding:10px 14px;font-size:14px}
+  .rail-status{padding:0 12px 8px}
+  .rail-hint{display:none}
+  #catalogo{scroll-margin-top:214px}
+  section.block{scroll-margin-top:214px}
+}
+/* ===== Ajustes: servidor externo, modo instalación, admin ===== */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 20px}
+.mode-card{text-align:left;background:#0a1122;border:1.5px solid var(--line);border-radius:16px;
+  padding:18px;color:var(--text);transition:border-color .2s,box-shadow .2s,transform .2s}
+.mode-card b{display:block;font-size:18px;margin-bottom:6px}
+.mode-card span{color:var(--muted);font-size:14px;line-height:1.55;display:block}
+.mode-card[aria-pressed="true"]{border-color:var(--cyan);
+  background:linear-gradient(160deg,rgba(47,123,255,.28),rgba(122,60,255,.16));
+  box-shadow:0 10px 30px rgba(47,123,255,.35);transform:translateY(-2px)}
+.mode-card[aria-pressed="true"] b::after{content:" ✓";color:var(--green)}
+.status-pill{display:inline-block;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:800;
+  border:1px solid rgba(255,200,87,.55);color:var(--amber);background:rgba(255,200,87,.1)}
+.status-pill.ok{border-color:rgba(46,230,168,.55);color:var(--green);background:rgba(46,230,168,.1)}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.settings-grid .field input{background:#0a1122;width:100%}
+.admin-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.admin-row .field input{background:#0a1122;letter-spacing:.3em}
+.form-error{color:var(--red);font-weight:700;font-size:14px;margin:10px 0 0}
+.locked-note{border:1.5px dashed var(--line);border-radius:var(--radius);padding:22px;color:var(--muted);line-height:1.6}
+.locked-note b{color:var(--text)}
+@media (max-width:640px){.mode-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.topbar{position:static}.mainmenu{top:0}}
+@media (max-width:640px){
+  #catalogo{scroll-margin-top:118px}
+  section.block{scroll-margin-top:118px}
+  .padbar-in span:nth-child(5){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .enter-next,.enter-prev{animation:none}
+  .rail-viewport{scroll-behavior:auto}
+}
+
+/* ===== Portadas con nombre, versión y estado de actualización ===== */
+:root{color-scheme:dark}
+.cover::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  right:-70px;top:-90px;background:rgba(255,255,255,.16);box-shadow:-150px 120px 0 -60px rgba(255,255,255,.12)}
+.cover::after{content:"";position:absolute;inset:auto 0 0 0;height:56%;
+  background:linear-gradient(180deg,transparent,rgba(2,6,16,.62))}
+.cover .glyph{position:relative;z-index:1}
+.cover-name{position:absolute;z-index:2;left:14px;bottom:12px;max-width:68%;color:#fff;
+  font-weight:900;font-size:15px;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cover-version{position:absolute;z-index:2;right:12px;bottom:12px;background:rgba(4,8,18,.78);
+  border:1px solid rgba(255,255,255,.35);color:#fff;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:800;white-space:nowrap}
+.update-tag{position:absolute;z-index:2;right:10px;bottom:42px;background:var(--amber);color:#3a2700;
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.modal-cover{overflow:hidden}
+.modal-cover::after{content:"";position:absolute;inset:auto 0 0 0;height:56%;
+  background:linear-gradient(180deg,transparent,rgba(2,6,16,.62))}
+.modal-cover .glyph{position:relative;z-index:1;color:#fff}
+.modal-cover .cover-name{font-size:19px}
+.modal-cover .close-x{z-index:3}
+.update-line{font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;line-height:1.4}
+.update-line.is-update{color:#3a2700;background:linear-gradient(90deg,#ffd97a,var(--amber))}
+.update-line.is-ok{color:var(--green);background:rgba(46,230,168,.12);border:1px solid rgba(46,230,168,.4)}
+.update-line.is-none{color:var(--muted);background:rgba(127,150,200,.1);border:1px solid var(--line)}
+.kv .wide{grid-column:1/-1}
+/* ===== Panel de Actualizaciones ===== */
+.updates-panel{margin-top:14px}
+.updates-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start}
+.updates-head h3{margin:0 0 4px;font-size:20px}
+.upd-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.upd-row:last-child{border-bottom:0}
+.upd-main{flex:1;min-width:210px}
+.upd-main b{display:block}
+.upd-versions{color:var(--muted);font-size:13.5px;margin-top:3px}
+.upd-versions .arrow{color:var(--amber);font-weight:900}
+.upd-actions{display:flex;gap:8px;flex-wrap:wrap}
+.upd-actions .btn{padding:9px 16px;font-size:14px}
+.theme-toggle{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;
+  padding:9px 16px;font-weight:800;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--cyan)}
+/* ===== Tema claro ===== */
+:root[data-theme="light"]{color-scheme:light;
+  --bg:#e9eef9;--bg2:#f7f9ff;--panel:#ffffff;--panel2:#e7eefc;--line:#bfcfe9;
+  --text:#101a30;--muted:#46587a}
+:root[data-theme="light"] body{background:
+  radial-gradient(900px 500px at 85% -10%,rgba(47,123,255,.20),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(53,211,255,.16),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg))}
+:root[data-theme="light"] .topbar,:root[data-theme="light"] .mainmenu{background:rgba(247,249,255,.9)}
+:root[data-theme="light"] .padbar{background:rgba(247,249,255,.94)}
+:root[data-theme="light"] .hero{background:
+  radial-gradient(560px 300px at 88% 0%,rgba(122,60,255,.22),transparent 65%),
+  radial-gradient(480px 280px at 0% 110%,rgba(53,211,255,.25),transparent 60%),
+  linear-gradient(120deg,#d9e6ff,#eef3ff)}
+:root[data-theme="light"] .hero p{color:#2e4066}
+:root[data-theme="light"] .hero .kicker{color:#005f8f}
+:root[data-theme="light"] .menu-item{background:rgba(255,255,255,.88)}
+:root[data-theme="light"] .menu-item[aria-current="page"]{background:linear-gradient(135deg,var(--blue),#7a3cff);color:#fff}
+:root[data-theme="light"] .shoulder{background:linear-gradient(180deg,#ffffff,#d7e3f7);
+  box-shadow:0 5px 0 #a9bcdc,inset 0 1px 0 #fff}
+:root[data-theme="light"] .shoulder:active,:root[data-theme="light"] .shoulder.pressed{color:#00618f;
+  box-shadow:0 1px 0 #a9bcdc,0 0 18px rgba(53,211,255,.4)}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .kv div,
+:root[data-theme="light"] .mode-card,:root[data-theme="light"] .settings-grid .field input,
+:root[data-theme="light"] .form-grid .field input,:root[data-theme="light"] .form-grid .field select,
+:root[data-theme="light"] .admin-row .field input{background:#f2f6ff;color:var(--text)}
+:root[data-theme="light"] .bar{background:#d9e3f4}
+:root[data-theme="light"] .btn-ghost{background:rgba(16,26,48,.07)}
+:root[data-theme="light"] .btn-primary,:root[data-theme="light"] .btn-green{color:#fff}
+:root[data-theme="light"] .search-clear{background:rgba(16,26,48,.09)}
+:root[data-theme="light"] .author,:root[data-theme="light"] a,
+:root[data-theme="light"] #railPos,:root[data-theme="light"] .step.now .tag{color:#00618f}
+:root[data-theme="light"] .badge.app{color:#35d3ff}
+:root[data-theme="light"] .badge.game{color:#ffc857}
+:root[data-theme="light"] .badge.new{color:#2ee6a8}
+:root[data-theme="light"] .fw-badge{color:#046c4e;background:rgba(15,191,138,.14)}
+:root[data-theme="light"] .status-pill{color:#8a5a00}
+:root[data-theme="light"] .status-pill.ok{color:#046c4e}
+:root[data-theme="light"] .dl-state .ok{color:#046c4e}
+:root[data-theme="light"] .update-line.is-ok{color:#046c4e}
+:root[data-theme="light"] .mode-card[aria-pressed="true"]{
+  background:linear-gradient(160deg,rgba(47,123,255,.20),rgba(122,60,255,.12))}
+:root[data-theme="light"] .card,:root[data-theme="light"] .panel,
+:root[data-theme="light"] .step,:root[data-theme="light"] .cat-card{box-shadow:0 8px 24px rgba(30,55,110,.10)}
+:root[data-theme="light"] dialog::backdrop{background:rgba(30,45,80,.45)}
+:root[data-theme="light"] .sym{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">△○</div>
+      <div>SICORZ STORE<small>Homebrew · Juegos PKG legales</small></div>
+    </div>
+    <span class="fw-badge">FW 14.05 · Jailbreak</span>
+    <label class="search">
+      <span aria-hidden="true" style="font-size:19px">⌕</span>
+      <input id="search" type="search" placeholder="Buscador: prueba «emulador», «FTP», «Apollo», «YouTube»…" aria-label="Buscador de SICORZ STORE: busca por nombre, categoría, autor y descripción" autocomplete="off">
+      <span class="search-kbd" aria-hidden="true">/</span>
+      <button type="button" class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
+    </label>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">☀ Claro</button>
+    <span class="clock" id="clock" aria-hidden="true"></span>
+    <div class="avatar" title="Jose" aria-label="Perfil de Jose">J</div>
+  </div>
+</header>
+
+<nav class="mainmenu" aria-label="Menú principal de SICORZ STORE: usa L1 y R1, o las teclas Q y E, para cambiar de sección">
+  <div class="rail-shell">
+    <button type="button" class="shoulder" id="btnL1" aria-label="Sección anterior (L1)" aria-keyshortcuts="q" title="Anterior · L1 / Q">◀ L1</button>
+    <div class="rail-viewport" id="railViewport">
+      <div class="rail-track" id="mainMenu">
+        <button class="menu-item" data-menu="destacados" aria-current="page">★ Destacados<span class="count" data-count-for="destacados"></span></button>
+        <button class="menu-item" data-menu="todo">▦ Todo<span class="count" data-count-for="todo"></span></button>
+        <button class="menu-item" data-menu="apps">Apps Homebrew<span class="count" id="menuCountApps" data-count-for="apps"></span></button>
+        <button class="menu-item" data-menu="utilidades">Utilidades<span class="count" data-count-for="utilidades"></span></button>
+        <button class="menu-item" data-menu="emuladores">Emuladores<span class="count" data-count-for="emuladores"></span></button>
+        <button class="menu-item" data-menu="multimedia">Multimedia<span class="count" data-count-for="multimedia"></span></button>
+        <button class="menu-item" data-menu="temas">Temas<span class="count" data-count-for="temas"></span></button>
+        <button class="menu-item" data-menu="juegos">Juegos PKG<span class="count" id="menuCountGames" data-count-for="juegos"></span></button>
+        <button class="menu-item" data-menu="red">Red/FTP<span class="count" data-count-for="red"></span></button>
+        <button class="menu-item" data-menu="partidas">Partidas<span class="count" data-count-for="partidas"></span></button>
+        <button class="menu-item" data-menu="novedades">Novedades<span class="count" data-count-for="novedades"></span></button>
+        <button class="menu-item" data-menu="actualizaciones">↻ Actualizaciones<span class="count" data-count-for="actualizaciones">0</span></button>
+        <button class="menu-item" data-menu="descargas">↓ Descargas<span class="count" id="menuCountDl" data-count-for="descargas">0</span></button>
+        <button class="menu-item" data-menu="milista">★ Mi lista<span class="count" id="menuCountList" data-count-for="milista">0</span></button>
+        <button class="menu-item" data-menu="ajustes">⚙ Ajustes</button>
+      </div>
+    </div>
+    <button type="button" class="shoulder" id="btnR1" aria-label="Sección siguiente (R1)" aria-keyshortcuts="e" title="Siguiente · R1 / E">R1 ▶</button>
+  </div>
+  <div class="rail-status">
+    <span id="railPos" role="status"></span>
+    <span class="rail-hint">L1 / R1 del mando · teclas Q / E o PageUp / PageDown · desliza el menú</span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="kicker">SICORZ STORE · v0.6 · L1/R1 · Portadas · Actualizaciones · Tema claro/oscuro</div>
+    <h1>Catálogo grande homebrew para tu PS4 14.05</h1>
+    <p>Destacados, utilidades, emuladores, multimedia, temas, red/FTP, gestores de partidas,
+       novedades y <b>juegos PKG</b> gratuitos o de distribución legal. Cambia de sección con
+       <b>L1/R1</b> (mando, botones táctiles o teclas <b>Q/E</b>) en el menú superior desplazable, o usa el
+       <b>buscador</b> de arriba: resultados en vivo por nombre, categoría y descripción, con botón
+       <b>Instalar</b>, cola de descargas y progreso. La web no aloja los PKG: el catálogo vive en tu <b>GitHub</b> y cada descarga se
+       deriva a <b>Releases</b> de tu repositorio o a la fuente oficial. Cada portada muestra
+       <b>descripción, versión y estado de actualización</b>; en <b>↻ Actualizaciones</b> comparas lo
+       instalado con el catálogo de GitHub, y en <b>Ajustes</b> eliges instalación
+       <b>automática</b> vía GoldHEN o <b>manual</b> y el <b>tema claro u oscuro</b>.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-goto="destacados">★ Destacados</button>
+      <button class="btn btn-ghost" data-goto="todo">▦ Todo el catálogo</button>
+      <button class="btn btn-ghost" data-goto="juegos">Juegos PKG</button>
+      <button class="btn btn-ghost" data-goto="actualizaciones">↻ Actualizaciones <span id="heroUpdCount"></span></button>
+      <button class="btn btn-ghost" data-goto="ajustes">⚙ Ajustes</button>
+      <button class="btn btn-ghost" data-goto="descargas">Descargas <span id="heroDlCount"></span></button>
+    </div>
+    <div class="hero-stats">
+      <div><b id="statTotal">–</b><span>entradas en el catálogo</span></div>
+      <div><b id="statApps">–</b><span>apps homebrew</span></div>
+      <div><b id="statGames">–</b><span>juegos PKG legales</span></div>
+      <div><b>11</b><span>categorías + actualizaciones</span></div>
+      <div><b>14.05</b><span>firmware objetivo</span></div>
+      <div><b>GoldHEN</b><span>instalador remoto local</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar" id="catalogo">
+    <div>
+      <h2 id="sectionTitle">Todo el catálogo</h2>
+      <p class="sub" id="sectionSub">Apps homebrew y juegos PKG gratuitos o de distribución legal, siempre desde la fuente oficial de cada autor.</p>
+    </div>
+    <label class="field">Ordenar
+      <select id="sort">
+        <option value="destacados">Destacados primero</option>
+        <option value="novedades">Novedades primero</option>
+        <option value="az">Nombre A–Z</option>
+        <option value="za">Nombre Z–A</option>
+        <option value="tipo">Apps primero</option>
+        <option value="juegos">Juegos primero</option>
+        <option value="actualizaciones">Actualizaciones primero</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="results-info" id="resultsInfo" role="status"></p>
+  <div class="panel updates-panel" id="updatesPanel" hidden>
+    <div class="updates-head">
+      <div>
+        <h3>↻ Actualizaciones</h3>
+        <p class="note" style="margin:0">Versión <b>instalada (simulada en la web)</b> frente a la versión del
+          <b>catálogo de GitHub</b> (Catalogo.json de josesicomedina/sicorz-store). En el PKG, la instalada
+          se leerá de la propia PS4. Al actualizar, la descarga se deriva a <b>Releases</b> o a la fuente oficial.</p>
+        <p class="note" id="updCheckNote" style="margin:8px 0 0"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="checkUpdates" type="button">Comprobar en GitHub</button>
+        <button class="btn btn-green" id="updateAll" type="button">Actualizar todo</button>
+      </div>
+    </div>
+    <div id="updList" style="margin-top:8px"></div>
+  </div>
+  <div class="grid" id="grid" style="margin-top:14px"></div>
+  <div class="empty" id="empty" hidden>
+    <p><b>Sin resultados.</b></p>
+    <p id="emptyText">Prueba con otra palabra: nombre, categoría, autor o descripción.</p>
+    <button class="btn btn-primary" id="emptyClear" type="button">Limpiar búsqueda y ver todo</button>
+  </div>
+
+  <!-- ===== Descargas ===== -->
+  <section class="block" id="descargas">
+    <h2>Descargas e instalación</h2>
+    <p class="sub">Así funcionará el sistema automatizado: pulsas <b>Instalar</b> y el paquete entra en cola,
+      se descarga, se instala y queda listo en el menú de la PS4. En esta web el flujo se simula para
+      probar la interfaz; en el PKG final se conectará al <b>instalador remoto de paquetes de GoldHEN</b>
+      (puerto 12800) en tu red local.</p>
+    <div class="panel">
+      <div class="conn">
+        <label class="field">IP de tu PS4 en casa
+          <input id="ps4ip" inputmode="decimal" placeholder="192.168.1.XX" autocomplete="off">
+        </label>
+        <label class="field">Puerto RPI
+          <input id="ps4port" inputmode="numeric" value="12800" style="width:110px">
+        </label>
+        <button class="btn" id="testConn">Comprobar conexión</button>
+      </div>
+      <p class="note" id="connNote">La IP la ves en la PS4 en <b>Ajustes → Red → Ver estado de conexión</b>.
+        En la web no se envía nada a la consola; la conexión real se hará desde el PKG.</p>
+      <p class="note" id="dlModeNote" style="margin-top:14px"></p>
+      <div id="dlList"></div>
+      <p class="note" id="dlEmpty">La cola está vacía. Pulsa <b>Instalar</b> en cualquier app o juego y aparecerá aquí con su progreso.</p>
+    </div>
+  </section>
+
+  <!-- ===== Ajustes: servidor externo + modo + administrador ===== -->
+  <section class="block" id="ajustes">
+    <h2>Ajustes</h2>
+    <p class="sub">Servidor externo gratuito conectado: tu repositorio público de <b>GitHub</b>
+      <a href="https://github.com/josesicomedina/sicorz-store" target="_blank" rel="noopener">josesicomedina/sicorz-store</a>.
+      La web solo muestra el catálogo y la interfaz, no aloja ningún PKG: el catálogo vive en
+      <b>Catalogo.json</b> (con C mayúscula) en GitHub y las descargas PKG irán en
+      <b>Releases</b> de ese repositorio o a la fuente oficial de cada autor.</p>
+    <div class="panel">
+      <h3 style="margin:0 0 4px">Tema de la aplicación</h3>
+      <p class="note" style="margin:0 0 14px">Claro u oscuro, como en tu esquema. Queda <b>guardado en esta
+        web</b> para la próxima vez que entres; en el PKG quedará guardado en la consola.</p>
+      <div class="mode-grid" role="group" aria-label="Tema claro u oscuro">
+        <button type="button" class="mode-card" data-theme-choice="dark" aria-pressed="true">
+          <b>☾ Oscuro</b>
+          <span>El tema de consola de SICORZ STORE, pensado para la tele y para jugar de noche.</span>
+        </button>
+        <button type="button" class="mode-card" data-theme-choice="light" aria-pressed="false">
+          <b>☀ Claro</b>
+          <span>Fondo claro y texto oscuro, mejor con mucha luz en la habitación o en el móvil.</span>
+        </button>
+      </div>
+      <h3 style="margin:0 0 4px">Modo de instalación</h3>
+      <p class="note" style="margin:0 0 14px">Se aplica a cada ficha y a la cola de descargas. Queda
+        guardado en esta sesión y se exporta en <b>catalogo.json</b>; en el PKG quedará guardado en la consola.</p>
+      <div class="mode-grid" role="group" aria-label="Modo de instalación">
+        <button type="button" class="mode-card" data-mode="automatica" aria-pressed="true">
+          <b>⚡ Automática</b>
+          <span>Descarga desde GitHub Releases (o la fuente oficial) e instala sola vía el instalador remoto de
+            GoldHEN (RPI) en tu red local. Al terminar, listo en el menú de la PS4.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="manual" aria-pressed="false">
+          <b>✋ Manual</b>
+          <span>Descarga el PKG desde GitHub Releases (o la fuente oficial) y lo deja listo; lo instalas tú cuando
+            quieras desde <b>Debug Settings → Package Installer</b>.</span>
+        </button>
+      </div>
+      <h3 style="margin:0 0 4px">Servidor externo · GitHub
+        <span class="status-pill ok" id="serverStatus">● Conectado · GitHub</span></h3>
+      <p class="note" style="margin:0">Repositorio público
+        <a href="https://github.com/josesicomedina/sicorz-store" target="_blank" rel="noopener"><b>github.com/josesicomedina/sicorz-store</b></a>.
+        Solo <b>Jose (@josesicomedina)</b>, como propietario del repositorio, puede agregar, quitar o subir
+        cosas; el resto solo puede ver, buscar y descargar/instalar. Los PKG que subas irán en
+        <a href="https://github.com/josesicomedina/sicorz-store/releases" target="_blank" rel="noopener"><b>Releases</b></a>; si una entrada no está ahí,
+        la descarga se deriva a la fuente oficial del autor.</p>
+      <div class="settings-grid">
+        <label class="field">URL del catálogo en GitHub (Catalogo.json, C mayúscula)
+          <input id="catalogUrl" type="url" inputmode="url" autocomplete="off" value="https://raw.githubusercontent.com/josesicomedina/sicorz-store/main/Catalogo.json">
+        </label>
+        <label class="field">URL de descargas PKG (Releases de tu repositorio)
+          <input id="pkgUrl" type="url" inputmode="url" autocomplete="off" value="https://github.com/josesicomedina/sicorz-store/releases">
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="saveSettings" type="button">Guardar ajustes del servidor</button>
+        <button class="btn" id="checkCatalog" type="button">Comprobar catálogo en GitHub</button>
+        <a class="btn" href="https://github.com/josesicomedina/sicorz-store" target="_blank" rel="noopener">Abrir repositorio ↗</a>
+        <a class="btn" href="https://raw.githubusercontent.com/josesicomedina/sicorz-store/main/Catalogo.json" target="_blank" rel="noopener">Ver Catalogo.json ↗</a>
+        <a class="btn" href="https://github.com/josesicomedina/sicorz-store/releases" target="_blank" rel="noopener">Releases ↗</a>
+      </div>
+      <p class="note" id="serverNote" style="margin:12px 0 0"><b>Conectado a GitHub.</b>
+        Catálogo por defecto: <b>Catalogo.json</b> de josesicomedina/sicorz-store.
+        Esta web no aloja PKG; el PKG de la PS4 leerá ese catálogo y descargará desde Releases o la fuente oficial.</p>
+    </div>
+    <div class="steps" style="margin-top:16px">
+      <div class="step"><div class="n">1</div><span class="tag">Servidor externo</span>
+        <h3>Catálogo en tu GitHub</h3><p>Catalogo.json vive en josesicomedina/sicorz-store; la web y el PKG lo consultan por su URL raw.</p></div>
+      <div class="step"><div class="n">2</div><span class="tag">Descarga derivada</span>
+        <h3>El PKG baja de Releases</h3><p>Cada entrada apunta a Releases de tu repositorio o, si no está subida ahí, a la fuente oficial del autor.</p></div>
+      <div class="step"><div class="n">3</div><span class="tag">Automática</span>
+        <h3>GoldHEN instala solo</h3><p>Con el modo automático, el instalador remoto de GoldHEN instala el paquete sin tocar nada.</p></div>
+      <div class="step"><div class="n">4</div><span class="tag">Manual</span>
+        <h3>Tú confirmas</h3><p>Con el modo manual, el PKG queda descargado y lo instalas tú desde Package Installer.</p></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin:0 0 4px">Administrador · solo Jose</h3>
+      <p class="note" style="margin:0">Solo tú puedes <b>agregar o quitar</b> cosas: en GitHub manda tu
+        cuenta <b>@josesicomedina</b>, propietaria del repositorio, y nadie más puede editar
+        <b>Catalogo.json</b> ni subir PKG a Releases. El resto solo puede ver, buscar y descargar/instalar.
+        Aquí el PIN es solo de demostración del prototipo, sin guardar ninguna credencial real.
+        No pongas tu contraseña de GitHub.</p>
+      <div id="adminLocked">
+        <div class="admin-row">
+          <label class="field">PIN de administrador (demo del prototipo: 1405)
+            <input id="adminPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••">
+          </label>
+          <button class="btn btn-primary" id="adminUnlock" type="button">Acceder como administrador</button>
+        </div>
+        <p class="form-error" id="adminError" role="alert"></p>
+      </div>
+      <div id="adminUnlocked" hidden>
+        <p class="note" style="margin:14px 0 0"><span class="status-pill ok">Administrador activo</span>
+          Ya puedes añadir entradas abajo y quitar tarjetas con el botón <b>✕</b> de cada una.</p>
+        <div class="admin-row">
+          <button class="btn" id="adminLock" type="button">Cerrar sesión de administrador</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Mi lista / catálogo JSON ===== -->
+  <section class="block" id="milista">
+    <h2>Mi lista para el PKG</h2>
+    <p class="sub">Marca con <b>+</b> lo que quieras en la primera versión de SICORZ STORE y exporta el
+      catálogo en JSON: ese archivo es el que leerá la app del PKG para mostrar e instalar cada paquete.</p>
+    <div class="panel">
+      <p class="note" id="listNote">Todavía no has marcado nada.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-green" id="exportJson">Descargar catalogo.json</button>
+        <button class="btn" id="clearList">Vaciar lista</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Añadir entrada ===== -->
+  <section class="block" id="anadirLocked">
+    <div class="locked-note"><b>Añadir o quitar del catálogo: solo el administrador (Jose).</b><br>
+      Desbloquea el modo administrador en <b>Ajustes</b> para agregar y eliminar entradas.
+      Sin acceso, solo se puede ver, buscar y descargar/instalar.</div>
+  </section>
+  <section class="block" id="anadir" hidden>
+    <h2>Añadir al catálogo <span class="status-pill ok">Solo administrador</span></h2>
+    <p class="sub">Añade una app homebrew o un juego gratuito/legal con su enlace oficial y aparecerá como
+      una tarjeta más, lista para exportar al JSON que alojará tu servidor externo.</p>
+    <form class="panel" id="addForm">
+      <div class="form-grid">
+        <label class="field">Nombre<input name="name" required maxlength="60" placeholder="Ej.: Mi app homebrew"></label>
+        <label class="field">Autor<input name="author" required maxlength="40" placeholder="Autor o equipo"></label>
+        <label class="field">Sección
+          <select name="type">
+            <option value="app">Apps Homebrew</option>
+            <option value="juego">Juegos PKG</option>
+          </select>
+        </label>
+        <label class="field">Categoría
+          <select name="cat">
+            <option>Utilidades</option><option>Emuladores</option><option>Multimedia</option>
+            <option>Temas/Personalización</option><option>Red/FTP</option><option>Gestores de partidas</option>
+            <option>Juegos PKG</option><option>Otro</option>
+          </select>
+        </label>
+        <label class="field">Enlace oficial (https)<input name="url" required type="url" pattern="https://.*" placeholder="https://github.com/autor/proyecto/releases"></label>
+        <label class="field">Versión<input name="version" maxlength="20" placeholder="Ej.: 1.2.0"></label>
+        <label class="field">Descripción corta<input name="desc" maxlength="140" placeholder="Qué hace, en una frase"></label>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit">Añadir tarjeta</button>
+      </div>
+      <p class="note" style="margin:12px 0 0">Solo homebrew, juegos gratuitos o de distribución legal con enlace
+        oficial del autor. Sin juegos comerciales ni enlaces de descarga pirata.</p>
+    </form>
+  </section>
+
+  <!-- ===== Camino al PKG ===== -->
+  <section class="block" id="pkg">
+    <h2>De esta web al PKG instalable</h2>
+    <p class="sub">El plan que hemos marcado: primero la web con su interfaz (esto), después la misma
+      interfaz dentro de un PKG que se instala en tu PS4 14.05 con GoldHEN activo.</p>
+    <div class="steps">
+      <div class="step done"><div class="n">✓</div><span class="tag">Hecho</span>
+        <h3>1 · Web e interfaz</h3><p>Catálogo de apps y juegos, fichas, búsqueda y cola de descargas con progreso.</p></div>
+      <div class="step now"><div class="n">2</div><span class="tag">Ahora</span>
+        <h3>2 · GitHub + esquema final</h3><p>Catalogo.json vive en tu repositorio, menú L1/R1 con Ajustes, portadas con versión, Actualizaciones y tema claro/oscuro ya están en la web.</p></div>
+      <div class="step"><div class="n">3</div><span class="tag">Siguiente</span>
+        <h3>3 · App con OpenOrbis</h3><p>Portar esta interfaz a una app nativa de PS4 con el toolchain abierto OpenOrbis, navegable con el mando.</p></div>
+      <div class="step"><div class="n">4</div><span class="tag">Meta</span>
+        <h3>4 · PKG + manual/automática</h3><p>Compilar el PKG instalable: descarga de GitHub Releases e instala vía GoldHEN o en manual, según Ajustes.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    SICORZ STORE, proyecto para PS4 con jailbreak en FW 14.05. Catálogo limitado a homebrew, juegos gratuitos o de
+    distribución legal; el catálogo vive en el GitHub de Jose (josesicomedina/sicorz-store), las descargas se
+    derivan a Releases de ese repositorio o a la fuente oficial de cada autor, y solo Jose, como propietario,
+    puede agregar o quitar entradas. Comprueba la
+    compatibilidad con 14.05 en cada ficha antes de instalar. Sin afiliación con Sony ni PlayStation.
+  </footer>
+</main>
+
+<div class="padbar" aria-hidden="true">
+  <div class="padbar-in">
+    <span><b>L1 / R1</b> Sección</span>
+    <span><span class="sym x">✕</span><b>Seleccionar</b></span>
+    <span><span class="sym o">○</span><b>Volver</b></span>
+    <span><span class="sym t">△</span><b>Buscar</b></span>
+    <span><span class="sym s">□</span><b>Mi lista</b></span>
+    <span>En la web: Q/E o PageUp/PageDown cambian de sección, flechas para moverte y Enter para abrir la ficha. Con mando conectado, L1/R1 hacen lo mismo.</span>
+  </div>
+</div>
+
+<dialog id="detail" aria-labelledby="dName">
+  <div class="modal-cover" id="dCover">
+    <span class="glyph" id="dGlyph"></span>
+    <span class="cover-name" id="dCoverName"></span>
+    <span class="cover-version" id="dCoverVersion"></span>
+    <button class="close-x" id="dClose" aria-label="Cerrar ficha">✕</button>
+  </div>
+  <div class="modal-body">
+    <h3 id="dName"></h3>
+    <div class="author" id="dAuthor"></div>
+    <p class="desc" id="dDesc"></p>
+    <div class="kv">
+      <div><span>Sección</span><b id="dType"></b></div>
+      <div><span>Categoría</span><b id="dCat"></b></div>
+      <div><span>Tamaño / versión</span><b id="dSize"></b></div>
+      <div><span>Firmware</span><b>Comprobar en 14.05</b></div>
+      <div><span>Etiquetas</span><b id="dTags"></b></div>
+      <div><span>Distribución</span><b>Homebrew / gratuito / legal</b></div>
+      <div><span>Versión en el catálogo GitHub</span><b id="dVersion"></b></div>
+      <div><span>Versión instalada (simulada)</span><b id="dInstalled"></b></div>
+      <div class="wide"><span>Estado de actualización</span><b id="dUpdate"></b></div>
+      <div><span>Instalación (Ajustes)</span><b id="dMode"></b></div>
+      <div><span>Servidor de descarga</span><b id="dServer"></b></div>
+    </div>
+    <b>Instalación</b>
+    <ol class="install-steps">
+      <li>Activa <b>GoldHEN</b> en tu PS4 14.05.</li>
+      <li id="dStep2"></li>
+      <li id="dStep3"></li>
+    </ol>
+    <div class="modal-actions">
+      <button class="btn btn-green" id="dInstall">Instalar</button>
+      <a class="btn" id="dSource" target="_blank" rel="noopener">Fuente oficial ↗</a>
+      <button class="btn" id="dList">+ Mi lista</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ===== Catálogo inicial: solo homebrew / gratuito / legal, fuente oficial =====
+   Esta misma estructura es la que leerá la app del PKG (catalogo.json). */
+var CATALOG = [
+ /* ===== Destacados / gestores de partidas ===== */
+ {id:"apollo",type:"app",cat:"Gestores de partidas",name:"Apollo Save Tool",author:"bucanero",size:"22,2 MB",
+  desc:"Gestiona tus partidas guardadas desde la consola: copia, exporta, importa y activa cuentas offline. La que ya tienes instalada.",
+  url:"https://github.com/bucanero/apollo-ps4/releases",hue:265,glyph:"Ap",installed:true,featured:1,tags:"partidas guardadas save backup cuenta offline"},
+ {id:"blackfiles",type:"app",cat:"Utilidades",name:"PS4 BlackFiles",author:"Blacklab Group",size:"PKG",
+  desc:"Explorador de archivos de doble panel y gestor de PKG en la propia PS4, con copia de seguridad de partidas guardadas.",
+  url:"https://github.com/yuyubades/PS4-Blackfiles",hue:230,glyph:"Bf",featured:6,tags:"explorador archivos pkg partidas usb"},
+ {id:"cheats",type:"app",cat:"Utilidades",name:"PS4 Cheats Manager",author:"bucanero",size:"PKG",
+  desc:"Descarga y gestiona los trucos y parches de GoldHEN para tus juegos, sin tocar el PC.",
+  url:"https://github.com/bucanero/PS4CheatsManager/releases",hue:150,glyph:"Ch",tags:"trucos cheats parches goldhen"},
+ /* ===== Utilidades ===== */
+ {id:"itemzflow",type:"app",cat:"Temas/Personalización",name:"ItemzFlow",author:"LightningMods",size:"PKG",
+  desc:"Menú alternativo y gestor de tu biblioteca: organiza apps y juegos con carátulas, temas y personalización.",
+  url:"https://github.com/LightningMods/Itemzflow",hue:210,glyph:"If",featured:2,tags:"lanzador biblioteca carátulas temas menú"},
+ {id:"orbiskit",type:"app",cat:"Utilidades",name:"OrbisKit",author:"hiya1985",size:"PKG · v1.04",
+  desc:"Todo en uno: gestor de archivos y web, envío de payloads, lista de apps, reproductor de música/vídeo y copias del sistema.",
+  url:"https://store.brewology.com/ps4/orbiskit/",hue:190,glyph:"Ok",isNew:true,tags:"archivos web payloads sistema reproductor"},
+ {id:"fpkgiplus",type:"app",cat:"Utilidades",name:"FPKGi+",author:"jw-notes",size:"44,9 MB · v01.08",
+  desc:"Explora, descarga e instala homebrew de código abierto desde la consola, con carátulas, fichas y cola de descargas. Sin juegos incluidos.",
+  url:"https://store.brewology.com/ps4/fpkgi/",hue:255,glyph:"F+",isNew:true,tags:"tienda store descargar instalar homebrew cola"},
+ {id:"lodestar",installable:false,type:"app",cat:"Utilidades",name:"Lodestar",author:"felipebasurto",size:"Payload",
+  desc:"Organiza y monta tus paquetes locales de PS4 desde USB o desde el almacenamiento de la consola.",
+  url:"https://github.com/felipebasurto/Lodestar-PS4",hue:45,glyph:"Lo",tags:"pkg usb montar paquetes"},
+ {id:"payloadguest",type:"app",cat:"Utilidades",name:"Payload Guest",author:"Al-Azif",size:"PKG",
+  desc:"Carga payloads desde la propia consola, usando el cargador de GoldHEN o de forma independiente.",
+  url:"https://github.com/Al-Azif/ps4-payload-guest/releases",hue:95,glyph:"Pg",tags:"payload binloader goldhen cargar"},
+ {id:"ps4store",type:"app",cat:"Utilidades",name:"PS4-Store (referencia)",author:"LightningMods",size:"PKG",
+  desc:"La tienda homebrew clásica de la scene. La miramos como referencia para construir SICORZ STORE.",
+  url:"https://github.com/LightningMods/PS4-Store/releases",hue:200,glyph:"St",tags:"tienda store referencia"},
+ {id:"goldhen",installable:false,type:"app",cat:"Utilidades",name:"GoldHEN",author:"SiSTRo y equipo",size:"Payload",
+  desc:"El habilitador homebrew que hace posible todo lo demás, con servidor FTP, BinLoader, plugins e instalador de paquetes. Verifica la versión para tu 14.05.",
+  url:"https://github.com/GoldHEN/GoldHEN/releases",hue:48,glyph:"Au",featured:3,tags:"hen jailbreak ftp binloader plugins"},
+ {id:"openorbis",installable:false,type:"app",cat:"Utilidades",name:"OpenOrbis Toolchain",author:"Equipo OpenOrbis",size:"PC · desarrollo",
+  desc:"Las herramientas abiertas con las que compilaremos SICORZ STORE y la convertiremos en PKG instalable.",
+  url:"https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases",hue:120,glyph:"Oo",tags:"desarrollo compilar sdk pkg"},
+ /* ===== Emuladores ===== */
+ {id:"pemu",type:"app",cat:"Emuladores",name:"pEMU",author:"Cpasjuste",size:"PKG · v7.2",
+  desc:"Cinco emuladores en uno: arcade (FinalBurn Neo), SNES, NES, GBA y Mega Drive/Genesis, cada uno en su paquete. Tus ROMs, de tus juegos.",
+  url:"https://store.brewology.com/ps4/pemu/",hue:285,glyph:"pE",featured:4,isNew:true,tags:"arcade snes nes gba mega drive retro"},
+ {id:"r2retro",type:"app",cat:"Emuladores",name:"R2RETRO",author:"R2two",size:"67,3 MiB · experimental",
+  desc:"Emulador multisistema: N64, Game Boy, GBA, NES y SNES con biblioteca, carátulas y guardados.",
+  url:"https://github.com/R2two/R2RETRO",hue:320,glyph:"R2",tags:"n64 game boy gba nes snes retro"},
+ {id:"dolphinps4",type:"app",cat:"Emuladores",name:"DolphinPS4",author:"iHaiDeeZ",size:"PKG",
+  desc:"Emulador Dolphin de GameCube y Wii en PS4, con biblioteca, ajustes por juego y temas. Aporta tus propios juegos.",
+  url:"https://github.com/iHaiDeeZ/DolphinPS4",hue:205,glyph:"Do",isNew:true,tags:"gamecube wii dolphin retro"},
+ {id:"pcps4",type:"app",cat:"Emuladores",name:"PCPS4",author:"Skysbed",size:"459,2 MB · v0.5.1-alpha",
+  desc:"Experimental: ejecuta juegos de Windows de 64 bits que tú aportes en la PS4. Sin sonido en juego en esta versión; úsalo solo con juegos tuyos.",
+  url:"https://store.brewology.com/ps4/pcps4/",hue:175,glyph:"PC",isNew:true,tags:"windows pc wine experimental"},
+ /* ===== Multimedia ===== */
+ {id:"playtube",type:"app",cat:"Multimedia",name:"Playtube",author:"LowganDev",size:"51,8 MB · v1.9.1",
+  desc:"Cliente de YouTube para PS4 con GoldHEN, pensado para el mando: hasta 1080p, directos, subtítulos y SponsorBlock.",
+  url:"https://store.brewology.com/ps4/playtube/",hue:0,glyph:"Pt",featured:5,isNew:true,tags:"youtube vídeo streaming directos"},
+ {id:"playfin",type:"app",cat:"Multimedia",name:"Playfin",author:"LowganDev",size:"54,5 MB · v2.5.3",
+  desc:"Cliente Jellyfin para PS4: tus películas, series, música, TV en directo y grabaciones desde tu servidor de casa.",
+  url:"https://store.brewology.com/ps4/playfin/",hue:220,glyph:"Pf",isNew:true,tags:"jellyfin películas series música servidor"},
+ {id:"switchfin",type:"app",cat:"Multimedia",name:"Switchfin",author:"dragonflylee",size:"PKG · v1.0.1",
+  desc:"Reproductor Jellyfin con TV en directo, guía de canales y fuentes WebDAV, HTTP, SFTP y FTP. En fase temprana.",
+  url:"https://store.brewology.com/ps4/switchfin/",hue:160,glyph:"Sf",isNew:true,tags:"jellyfin vídeo música webdav"},
+ {id:"gmca",type:"app",cat:"Multimedia",name:"GMCA",author:"thcolin",size:"PKG · v1.5.0",
+  desc:"Un solo cliente con mando para Plex, Jellyfin, Emby y Stremio, además de carpetas WebDAV, FTP, SFTP y HTTP.",
+  url:"https://store.brewology.com/ps4/gmca/",hue:35,glyph:"Gm",tags:"plex jellyfin emby stremio películas"},
+ {id:"chiaki",installable:false,type:"app",cat:"Red/FTP",name:"Chiaki (compañero)",author:"Florian Märkl",size:"Móvil / PC",
+  desc:"Cliente libre de Remote Play para ver y controlar tu PS4 desde el móvil o el PC en tu red local. El que ya probaste.",
+  url:"https://github.com/peidaqi/chiaki",hue:240,glyph:"Ch",tags:"remote play móvil streaming red local"},
+ /* ===== Red / FTP ===== */
+ {id:"simpleftp",type:"app",cat:"Red/FTP",name:"SimpleFTP",author:"BertNK",size:"PKG",
+  desc:"Servidor FTP sencillo en la PS4 para pasar archivos entre la consola y el PC por tu red local, con FileZilla o similar.",
+  url:"https://github.com/BertNK/SimpleFTP-PS4",hue:185,glyph:"FTP",isNew:true,tags:"ftp archivos red filezilla transferir"},
+ {id:"psmtp",type:"app",cat:"Red/FTP",name:"PS MTP Explorer",author:"nueex",size:"PKG · v3.0",
+  desc:"Pasa archivos del móvil Android a la PS4 por cable USB e instala PKG directamente, sin PC ni red local.",
+  url:"https://github.com/nueex/ps-mtp-explorer",hue:140,glyph:"MTP",isNew:true,tags:"usb móvil android mtp instalar pkg"},
+ {id:"manageraj",installable:false,type:"app",cat:"Red/FTP",name:"PS4 Manager Tools AJ",author:"AJfiles",size:"Android / PC",
+  desc:"Compañero para móvil y PC: biblioteca, partidas, capturas, plugins, FTP y envío de PKG a tu PS4 con GoldHEN.",
+  url:"https://github.com/AJfiles/PS4-MANAGER-TOOL-AJ",hue:180,glyph:"AJ",tags:"ftp enviar pkg móvil pc partidas"},
+ /* ===== Temas / Personalización ===== */
+ {id:"pcvalley",type:"app",cat:"Temas/Personalización",name:"Temas PCValley Día y Noche",author:"PCValley",size:"2 PKG de tema",
+  desc:"Dos temas estáticos de pixel art para el menú de la PS4, día y noche. Se eligen en Ajustes → Temas.",
+  url:"https://github.com/PCValley/PCValley-theme-PS4",hue:110,glyph:"☀☾",isNew:true,tags:"tema fondo menú personalización pixel"},
+ {id:"avatarcreator",installable:false,type:"app",cat:"Temas/Personalización",name:"PS4 Custom Avatar Pack Creator",author:"kitten448",size:"PC · script",
+  desc:"Crea tus propios packs de avatares para Avatar Changer de Lapy en PS4 con jailbreak, desde el PC.",
+  url:"https://github.com/kitten448/ps4avatarcreator",hue:300,glyph:"Av",tags:"avatares personalización pc"},
+ /* ===== Juegos PKG gratuitos / homebrew ===== */
+ {id:"freedoom",type:"juego",cat:"Juegos PKG",name:"Freedoom: Fase 1",author:"gen04177 (port PS4)",size:"38,8 MB · v1.5",
+  desc:"Shooter completo y libre para el motor de Doom: niveles, arte, sonido y música gratuitos, con vibración y barra de luz del mando.",
+  url:"https://store.brewology.com/ps4/freedoom/",hue:8,glyph:"Fd",featured:1,isNew:true,tags:"doom shooter fps libre gratis"},
+ {id:"freedoom2",type:"juego",cat:"Juegos PKG",name:"Freedoom: Fase 2",author:"gen04177 (port PS4)",size:"39,5 MB · v1.5",
+  desc:"La segunda fase de Freedoom en su propio PKG: 32 niveles libres y escopeta de doble cañón, sin necesitar Doom comercial.",
+  url:"https://store.brewology.com/ps4/freedoom/",hue:22,glyph:"F2",tags:"doom shooter fps libre gratis"},
+ {id:"openarena",type:"juego",cat:"Juegos PKG",name:"OpenArena",author:"Mayo1970",size:"PKG · ioquake3 v1.8",
+  desc:"Arena shooter libre y gratuito en PS4, con bots y juego en red local e internet. No necesitas Quake III comercial.",
+  url:"https://store.brewology.com/ps4/ioquake3/",hue:280,glyph:"Oa",featured:2,isNew:true,tags:"quake arena shooter fps bots gratis"},
+ {id:"ioquake3",type:"juego",cat:"Juegos PKG",name:"ioQuake3-PS4 (motor)",author:"Mayo1970",size:"13,1 MB · v1.8",
+  desc:"El motor abierto de Quake III en PS4. Para el juego comercial necesitas tus propios archivos originales; OpenArena es la opción gratuita completa.",
+  url:"https://store.brewology.com/ps4/ioquake3/",hue:340,glyph:"Q3",tags:"quake motor shooter fps"}
+];
+
+var GITHUB_REPO="https://github.com/josesicomedina/sicorz-store";
+var GITHUB_CATALOG="https://raw.githubusercontent.com/josesicomedina/sicorz-store/main/Catalogo.json";
+var GITHUB_RELEASES="https://github.com/josesicomedina/sicorz-store/releases";
+/* Versiones instaladas simuladas en la web: en el PKG se leerán de la PS4.
+   Sirven para comparar contra el catálogo de GitHub en Actualizaciones. */
+var INSTALLED_SIM={apollo:"—",playtube:"1.8.0",freedoom:"1.4",pemu:"7.2",fpkgiplus:"1.07",orbiskit:"1.03",playfin:"2.5.3"};
+var state = { cat:"destacados", q:"", sort:"destacados", list:{}, downloads:{}, current:null,
+  admin:false, installed:{}, remoteVersions:{}, catalogCheckedAt:null,
+  settings:{ mode:"automatica", catalogUrl:GITHUB_CATALOG, pkgUrl:GITHUB_RELEASES } };
+var CATEGORIES=[["destacados","★ Destacados","Lo mejor para empezar"],["todo","Todo el catálogo","Todas las entradas"],["apps","Apps Homebrew","Solo aplicaciones"],["utilidades","Utilidades","Herramientas y gestores"],["emuladores","Emuladores","Consolas clásicas"],["multimedia","Multimedia","Vídeo y música"],["temas","Temas/Personalización","Menú, temas y avatares"],["juegos","Juegos PKG","Gratuitos y homebrew"],["red","Red/FTP","Transferir y conectar"],["partidas","Gestores de partidas","Guardados y copias"],["novedades","Novedades","Recién añadido"]];
+var CATMAP={"Utilidades":"utilidades","Emuladores":"emuladores","Multimedia":"multimedia","Temas/Personalización":"temas","Juegos PKG":"juegos","Red/FTP":"red","Gestores de partidas":"partidas"};
+/* Orden del carril lateral: L1 va a la anterior y R1 a la siguiente, en círculo. */
+var SECTIONS=["destacados","todo","apps","utilidades","emuladores","multimedia","temas","juegos","red","partidas","novedades","actualizaciones","descargas","milista","ajustes"];
+var $ = function(id){ return document.getElementById(id); };
+var grid=$("grid"), empty=$("empty");
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function coverBg(h){ return "background:linear-gradient(135deg,hsl("+h+",75%,42%),hsl("+((h+70)%360)+",80%,26%))"; }
+/* ===== Versiones y actualizaciones ===== */
+function catalogVersion(it){
+  if(state.remoteVersions[it.id]) return state.remoteVersions[it.id];
+  if(it.version) return String(it.version).replace(/^v/i,"");
+  var m=String(it.size||"").match(/v\s*([0-9]+(?:\.[0-9]+)*(?:-(?:alpha|beta))?)/i);
+  return m?m[1]:null;
+}
+function versionLabel(it){ var v=catalogVersion(it); return v?("v"+v):"Última oficial"; }
+function installedVersion(it){
+  if(state.installed[it.id]) return state.installed[it.id];
+  if(INSTALLED_SIM[it.id]) return INSTALLED_SIM[it.id];
+  return it.installed?"—":null;
+}
+function isInstalled(it){ return !!installedVersion(it); }
+function compareVersions(a,b){
+  var pa=String(a).split(/[^0-9]+/).filter(Boolean).map(Number);
+  var pb=String(b).split(/[^0-9]+/).filter(Boolean).map(Number);
+  for(var i=0;i<Math.max(pa.length,pb.length);i++){
+    var d=(pa[i]||0)-(pb[i]||0); if(d) return d>0?1:-1;
+  }
+  return 0;
+}
+function updateStatus(it){
+  var inst=installedVersion(it), cat=catalogVersion(it);
+  if(!inst) return {key:"none",label:"No instalada"};
+  if(!cat||inst==="—") return {key:"check",label:"Instalada · comprobar versión en GitHub"};
+  var c=compareVersions(cat,inst);
+  if(c>0) return {key:"update",label:"Actualización disponible: v"+inst+" → v"+cat};
+  if(c<0) return {key:"ok",label:"Al día (instalada v"+inst+", catálogo v"+cat+")"};
+  return {key:"ok",label:"Al día · v"+cat};
+}
+function updatesAvailable(){
+  return CATALOG.filter(function(it){ return updateStatus(it).key==="update"; });
+}
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+
+function norm(t){ return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function visible(){
+  var tokens = norm(state.q).split(/\s+/).filter(Boolean);
+  var items = CATALOG.filter(function(it){
+    if(state.cat==="destacados" && !it.featured) return false;
+    if(state.cat==="novedades" && !it.isNew) return false;
+    if(state.cat==="actualizaciones" && updateStatus(it).key!=="update") return false;
+    if(state.cat==="apps" && it.type!=="app") return false;
+    if(state.cat==="juegos" && it.type!=="juego") return false;
+    if(CATMAP[it.cat] && ["utilidades","emuladores","multimedia","temas","red","partidas"].indexOf(state.cat)>-1
+       && CATMAP[it.cat]!==state.cat) return false;
+    if(tokens.length){
+      var hay=norm(it.name+" "+it.author+" "+it.cat+" "+it.desc+" "+(it.tags||"")+" "+versionLabel(it)+" "+updateStatus(it).label+" "+(it.type==="juego"?"juego pkg":"app homebrew"));
+      for(var i=0;i<tokens.length;i++) if(hay.indexOf(tokens[i])===-1) return false;
+    }
+    return true;
+  });
+  if(state.sort==="az") items.sort(function(a,b){return a.name.localeCompare(b.name,"es");});
+  else if(state.sort==="za") items.sort(function(a,b){return b.name.localeCompare(a.name,"es");});
+  else if(state.sort==="novedades") items.sort(function(a,b){return (b.isNew?1:0)-(a.isNew?1:0)||((a.featured||99)-(b.featured||99));});
+  else if(state.sort==="tipo") items.sort(function(a,b){
+    return (a.type===b.type)? a.name.localeCompare(b.name,"es") : (a.type==="app"?-1:1); });
+  else if(state.sort==="juegos") items.sort(function(a,b){
+    return (a.type===b.type)? a.name.localeCompare(b.name,"es") : (a.type==="juego"?-1:1); });
+  else if(state.sort==="actualizaciones") items.sort(function(a,b){
+    var rank=function(i){var k=updateStatus(i).key;return k==="update"?0:(k==="check"?1:(k==="ok"?2:3));};
+    return (rank(a)-rank(b))||a.name.localeCompare(b.name,"es"); });
+  else items.sort(function(a,b){ return ((a.featured||99)-(b.featured||99))||a.name.localeCompare(b.name,"es"); });
+  return items;
+}
+
+var TITLES={
+ destacados:["★ Destacados","Lo primero que deberías probar en SICORZ STORE: Apollo, biblioteca, emuladores, multimedia y juegos libres."],
+ todo:["Todo el catálogo","Apps homebrew y juegos PKG gratuitos o de distribución legal, siempre desde la fuente oficial de cada autor."],
+ apps:["Apps Homebrew","Utilidades, emuladores, multimedia, temas y red para tu PS4 14.05 con GoldHEN."],
+ juegos:["Juegos PKG gratuitos / homebrew","Juegos libres o de distribución legal en formato PKG, con enlace oficial. Nada de juegos comerciales piratas."],
+ utilidades:["Utilidades","Herramientas para archivos, paquetes, payloads, trucos y gestión de la consola."],
+ emuladores:["Emuladores","Consolas clásicas y más en tu PS4. Las ROMs y juegos, de tus propios originales."],
+ multimedia:["Multimedia","YouTube, Jellyfin, Plex y tus películas, series y música en la PS4."],
+ temas:["Temas y personalización","Temas para el menú, biblioteca con carátulas y avatares propios."],
+ red:["Red y FTP","Pasa archivos, envía PKG y controla la PS4 desde el móvil o el PC en tu red local."],
+ partidas:["Gestores de partidas","Copia, exporta e importa tus partidas guardadas y activa cuentas offline."],
+ novedades:["Novedades","Lo último añadido al catálogo grande de SICORZ STORE."],
+ actualizaciones:["↻ Actualizaciones","Compara la versión instalada (simulada en la web) con la del catálogo de GitHub y actualiza desde Releases o la fuente oficial."],
+ descargas:["Descargas","Tu cola de descarga e instalación automatizada."],
+ milista:["Mi lista","Lo que has marcado para la primera versión del PKG."],
+ ajustes:["Ajustes","Tema claro u oscuro, servidor externo de descargas, instalación manual o automática y administrador."]
+};
+function catCount(key){
+  if(key==="todo") return CATALOG.length;
+  if(key==="destacados") return CATALOG.filter(function(i){return i.featured;}).length;
+  if(key==="novedades") return CATALOG.filter(function(i){return i.isNew;}).length;
+  if(key==="apps") return CATALOG.filter(function(i){return i.type==="app";}).length;
+  if(key==="juegos") return CATALOG.filter(function(i){return i.type==="juego";}).length;
+  if(key==="actualizaciones") return updatesAvailable().length;
+  return CATALOG.filter(function(i){return CATMAP[i.cat]===key;}).length;
+}
+function centerActiveRail(){
+  var vp=$("railViewport");
+  var active=document.querySelector('#mainMenu .menu-item[aria-current="page"]');
+  if(!vp||!active) return;
+  var target=vp.scrollLeft + active.getBoundingClientRect().left
+    - vp.getBoundingClientRect().left - (vp.clientWidth-active.offsetWidth)/2;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  vp.scrollTo({left:Math.max(0,target),behavior:reduce?"auto":"smooth"});
+}
+function updateRail(){
+  document.querySelectorAll("[data-count-for]").forEach(function(el){
+    var k=el.getAttribute("data-count-for");
+    el.textContent = k==="descargas" ? Object.keys(state.downloads).length
+      : k==="milista" ? Object.keys(state.list).length : catCount(k);
+  });
+  var i=SECTIONS.indexOf(state.cat);
+  $("railPos").textContent = i>-1
+    ? "Sección "+(i+1)+" de "+SECTIONS.length+" · "+(TITLES[state.cat]?TITLES[state.cat][0]:state.cat)
+    : "";
+  requestAnimationFrame(centerActiveRail);
+}
+
+function render(){
+  var apps=CATALOG.filter(function(i){return i.type==="app";}).length;
+  var games=CATALOG.filter(function(i){return i.type==="juego";}).length;
+  $("statApps").textContent=apps; $("statGames").textContent=games;
+  $("statTotal").textContent=CATALOG.length;
+  $("menuCountApps").textContent=apps; $("menuCountGames").textContent=games;
+  $("menuCountList").textContent=Object.keys(state.list).length;
+  document.querySelectorAll("#mainMenu .menu-item").forEach(function(m){
+    var k=m.getAttribute("data-menu");
+    if(k===state.cat) m.setAttribute("aria-current","page"); else m.removeAttribute("aria-current");
+  });
+  updateRail();
+  var nUpd=updatesAvailable().length;
+  $("heroUpdCount").textContent=nUpd?("("+nUpd+")"):"";
+  renderUpdates();
+  var t=TITLES[state.cat]||TITLES.todo;
+  $("sectionTitle").textContent=t[0]; $("sectionSub").textContent=t[1];
+
+  if(state.cat==="descargas"||state.cat==="milista"||state.cat==="ajustes"){
+    grid.innerHTML=""; empty.hidden=true; $("resultsInfo").textContent="";
+    $(state.cat).scrollIntoView({behavior:"smooth",block:"start"});
+    renderList(); return;
+  }
+  var items=visible();
+  empty.hidden = items.length>0;
+  $("resultsInfo").textContent = state.q
+    ? items.length+" resultado"+(items.length===1?"":"s")+" para «"+state.q+"» en todo el catálogo"
+    : items.length+" entrada"+(items.length===1?"":"s")+" en "+t[0];
+  if(!items.length && state.cat==="actualizaciones" && !state.q)
+    $("emptyText").textContent="Todo al día: ninguna versión instalada (simulada) está por detrás del catálogo de GitHub.";
+  else if(!items.length) $("emptyText").textContent = state.q
+    ? "Nada coincide con «"+state.q+"». Prueba «emulador», «ftp», «youtube», «partidas» o «tema»."
+    : "Esta categoría aún no tiene entradas. Mira Todo el catálogo.";
+  grid.innerHTML = items.map(function(it){
+    var inList = !!state.list[it.id];
+    var upd = updateStatus(it);
+    return '<article class="card" tabindex="0" data-id="'+it.id+'" aria-label="'+esc(it.name)+'">'
+      +'<div class="cover" style="'+coverBg(it.hue)+'">'
+      +  '<span class="shapes" aria-hidden="true"><i style="left:8%;top:12%">△</i><i style="right:10%;top:20%">○</i>'
+      +  '<i style="left:14%;bottom:10%">✕</i><i style="right:16%;bottom:14%">□</i></span>'
+      +  '<span class="badge '+(it.type==="juego"?"game":"app")+'">'+(it.type==="juego"?"Juego PKG":"App Homebrew")+'</span>'
+      +  (it.isNew?'<span class="badge new">Nuevo</span>':"")
+      +  (isInstalled(it)?'<span class="installed-tag">Instalada</span>':"")
+      +  (upd.key==="update"?'<span class="update-tag">↻ Actualización</span>':"")
+      +  '<span class="glyph" aria-hidden="true">'+esc(it.glyph)+'</span>'
+      +  '<span class="cover-name">'+esc(it.name)+'</span>'
+      +  '<span class="cover-version">'+esc(versionLabel(it))+'</span></div>'
+      +'<div class="card-body"><h3>'+esc(it.name)+'</h3>'
+      +  '<div class="author">'+esc(it.author)+'</div>'
+      +  '<p class="desc">'+esc(it.desc)+'</p>'
+      +  '<div class="meta"><span>'+esc(it.cat)+'</span><span>Versión '+esc(versionLabel(it))+'</span><span>'+esc(it.size)+'</span><span>FW 14.05*</span></div>'
+      +  '<div class="update-line '+(upd.key==="update"?"is-update":(upd.key==="none"?"is-none":"is-ok"))+'">'
+      +    (upd.key==="update"?"↻ ":"")+(upd.key==="ok"?"✓ ":"")+esc(upd.label)+'</div></div>'
+      +'<div class="card-actions">'
+      +  (it.installable===false
+            ? '<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">Fuente oficial ↗</a>'
+            : '<button class="btn btn-green" data-act="install" data-id="'+it.id+'">'
+              +(upd.key==="update"?"↻ Actualizar":(state.settings.mode==="manual"?"Descargar":"Instalar"))+'</button>')
+      +  '<button class="btn" data-act="detail" data-id="'+it.id+'">Ficha</button>'
+      +  '<button class="btn icon-btn" data-act="list" data-id="'+it.id+'" aria-label="Añadir '+esc(it.name)+' a mi lista" title="Mi lista para el PKG">'+(inList?"✓":"+")+'</button>'
+      +  (state.admin
+            ? '<button class="btn icon-btn" data-act="remove" data-id="'+it.id+'" aria-label="Quitar '+esc(it.name)+' del catálogo (solo administrador)" title="Quitar del catálogo · solo administrador">✕</button>'
+            : '')
+      +'</div></article>';
+  }).join("");
+  renderList();
+}
+
+/* ===== Sección Actualizaciones ===== */
+function renderUpdates(){
+  var panel=$("updatesPanel"); if(!panel) return;
+  panel.hidden = state.cat!=="actualizaciones";
+  var n=updatesAvailable().length;
+  $("updateAll").disabled = n===0;
+  $("updateAll").textContent = n?("Actualizar todo ("+n+")"):"Todo al día";
+  $("updCheckNote").innerHTML = state.catalogCheckedAt
+    ? "Última comprobación del catálogo de GitHub: <b>"+esc(state.catalogCheckedAt)+"</b> · <b>"+n+"</b> actualización"+(n===1?"":"es")+" disponible"+(n===1?"":"s")+"."
+    : "Catálogo de GitHub configurado como pre-descarga; pulsa <b>Comprobar en GitHub</b> para refrescar las versiones desde Catalogo.json.";
+  var rows=CATALOG.filter(isInstalled).sort(function(a,b){
+    var rank=function(i){var k=updateStatus(i).key;return k==="update"?0:(k==="check"?1:2);};
+    return (rank(a)-rank(b))||a.name.localeCompare(b.name,"es");
+  });
+  $("updList").innerHTML = rows.length ? rows.map(function(it){
+    var upd=updateStatus(it), inst=installedVersion(it), cat=catalogVersion(it);
+    return '<div class="upd-row">'
+      +'<div class="dl-ico" style="'+coverBg(it.hue)+'">'+esc(it.glyph)+'</div>'
+      +'<div class="upd-main"><b>'+esc(it.name)+'</b>'
+      +'<div class="upd-versions">Instalada (simulada): <b>'+(inst==="—"?"—":("v"+esc(inst)))+'</b>'
+      +' <span class="arrow">→</span> Catálogo GitHub: <b>'+esc(versionLabel(it))+'</b> · '+esc(it.cat)+'</div>'
+      +'<div class="upd-versions">'+(upd.key==="update"?"↻ ":"")+(upd.key==="ok"?"✓ ":"")+esc(upd.label)+'</div></div>'
+      +'<div class="upd-actions">'
+      +(upd.key==="update"
+          ? '<button class="btn btn-green" data-upd="update" data-id="'+it.id+'">↻ Actualizar</button>' : "")
+      +'<button class="btn" data-upd="detail" data-id="'+it.id+'">Ficha</button>'
+      +'</div></div>';
+  }).join("") : '<p class="note">Nada instalado todavía (simulado). Instala algo del catálogo y aparecerá aquí.</p>';
+}
+$("updatesPanel").addEventListener("click",function(e){
+  if(e.target.closest("#checkUpdates")){ checkCatalog(); toast("Comprobando versiones en el catálogo de GitHub…"); return; }
+  if(e.target.closest("#updateAll")){
+    var list=updatesAvailable();
+    list.forEach(function(it){ startDownload(it,{silent:true,noGoto:true}); });
+    if(list.length){ toast(list.length+" actualización"+(list.length===1?"":"es")+" en cola"); gotoCat("descargas"); }
+    return;
+  }
+  var b=e.target.closest("[data-upd]"); if(!b) return;
+  var it=byId(b.getAttribute("data-id")); if(!it) return;
+  if(b.getAttribute("data-upd")==="update") startDownload(it);
+  if(b.getAttribute("data-upd")==="detail") openDetail(it);
+});
+function byId(id){ for(var i=0;i<CATALOG.length;i++) if(CATALOG[i].id===id) return CATALOG[i]; return null; }
+
+/* ===== Ficha ===== */
+var dlg=$("detail");
+function openDetail(it){
+  state.current=it;
+  $("dCover").setAttribute("style",coverBg(it.hue));
+  $("dGlyph").textContent=it.glyph;
+  $("dCoverName").textContent=it.name;
+  $("dCoverVersion").textContent=versionLabel(it);
+  $("dName").textContent=it.name;
+  $("dAuthor").textContent="por "+it.author;
+  $("dDesc").textContent=it.desc;
+  $("dType").textContent= it.type==="juego" ? "Juegos PKG" : "Apps Homebrew";
+  $("dCat").textContent=it.cat;
+  $("dSize").textContent=it.size;
+  var upd=updateStatus(it), instV=installedVersion(it);
+  $("dVersion").textContent=versionLabel(it)+(state.remoteVersions[it.id]?" (desde Catalogo.json en GitHub)":"");
+  $("dInstalled").textContent=instV?(instV==="—"?"Instalada · versión por comprobar":("v"+instV)):"No instalada";
+  $("dUpdate").textContent=(upd.key==="update"?"↻ ":"")+(upd.key==="ok"?"✓ ":"")+upd.label;
+  $("dTags").textContent=(it.featured?"★ Destacado · ":"")+(it.isNew?"Nuevo · ":"")+((it.tags||"").split(" ").slice(0,4).join(", ")||"—");
+  $("dSource").href=it.url;
+  var manual=state.settings.mode==="manual";
+  $("dMode").textContent = it.installable===false ? "No aplica (no es PKG)"
+    : manual ? "✋ Manual · Package Installer" : "⚡ Automática · GoldHEN RPI";
+  $("dServer").textContent = it.installable===false ? "Fuente oficial"
+    : isGithubReleases(state.settings.pkgUrl) ? "GitHub Releases · josesicomedina/sicorz-store (o fuente oficial)"
+    : state.settings.pkgUrl ? "Servidor externo · "+hostOf(state.settings.pkgUrl)
+    : "Fuente oficial (servidor sin configurar)";
+  $("dStep2").innerHTML = manual
+    ? "Pulsa <b>Descargar</b>: el PKG baja de <b>GitHub Releases</b> (o de la fuente oficial) y queda listo, sin instalarse solo."
+    : "Pulsa <b>Instalar</b>: la descarga se deriva a <b>GitHub Releases</b> (o a la fuente oficial) y el instalador remoto de GoldHEN lo instala automáticamente.";
+  $("dStep3").innerHTML = manual
+    ? "En la PS4: <b>Ajustes → Debug Settings → Game → Package Installer</b> y elige el paquete descargado."
+    : "Al terminar, aparece listo en el menú de tu PS4. Cambia a manual cuando quieras en <b>Ajustes</b>.";
+  var di=$("dInstall");
+  di.disabled = it.installable===false;
+  di.textContent = it.installable===false ? "No es un PKG de PS4"
+    : upd.key==="update" ? (manual?"↻ Actualizar (manual)":"↻ Actualizar (automática)")
+    : (manual?"Descargar (manual)":"Instalar (automática)");
+  $("dList").textContent = state.list[it.id] ? "✓ En mi lista" : "+ Mi lista";
+  if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+}
+$("dClose").addEventListener("click",function(){ dlg.close(); });
+dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+$("dInstall").addEventListener("click",function(){ if(state.current){ dlg.close(); startDownload(state.current); } });
+$("dList").addEventListener("click",function(){ if(state.current){ toggleList(state.current); openDetailRefresh(); } });
+function openDetailRefresh(){ $("dList").textContent = state.list[state.current.id] ? "✓ En mi lista" : "+ Mi lista"; }
+
+/* ===== Mi lista ===== */
+function toggleList(it){
+  if(state.list[it.id]){ delete state.list[it.id]; toast(it.name+" fuera de tu lista"); }
+  else{ state.list[it.id]=true; toast(it.name+" añadida a tu lista para el PKG"); }
+  render();
+}
+function renderList(){
+  var ids=Object.keys(state.list);
+  $("listNote").innerHTML = ids.length
+    ? "<b>"+ids.length+"</b> en tu lista: "+ids.map(function(id){return esc(byId(id).name);}).join(", ")+"."
+    : "Todavía no has marcado nada. Pulsa <b>+</b> en las tarjetas que quieras en la primera versión.";
+}
+$("exportJson").addEventListener("click",function(){
+  var ids=Object.keys(state.list);
+  var items=(ids.length?ids:CATALOG.map(function(i){return i.id;})).map(function(id){
+    var it=byId(id);
+    var pkgBase=state.settings.pkgUrl.replace(/\/?$/,"/");
+    var enServidor=it.installable!==false&&!!state.settings.pkgUrl;
+    var enReleases=enServidor&&isGithubReleases(state.settings.pkgUrl);
+    return {id:it.id,nombre:it.name,autor:it.author,seccion:it.type==="juego"?"juegos-pkg":"apps-homebrew",
+      categoria:it.cat,tamano:it.size,version_catalogo:catalogVersion(it),
+      version_instalada_simulada:installedVersion(it),
+      actualizacion_disponible:updateStatus(it).key==="update",
+      estado_actualizacion:updateStatus(it).label,fuente_oficial:it.url,firmware_objetivo:"14.05",destacado:!!it.featured,novedad:!!it.isNew,etiquetas:it.tags||"",
+      servidor_descarga:enReleases?state.settings.pkgUrl:(enServidor?pkgBase+it.id+".pkg":it.url),
+      origen_descarga:enReleases?"github-releases-o-fuente-oficial":(enServidor?"servidor-externo":"fuente-oficial"),
+      modo_instalacion:it.installable===false?"no-aplica":state.settings.mode,
+      instalacion:it.installable===false?"fuente-oficial-externa"
+        :(state.settings.mode==="manual"?"manual-package-installer":"automatica-goldhen-rpi")};
+  });
+  var data={store:"SICORZ STORE",version_catalogo:"0.6",generado:new Date().toISOString(),
+    ajustes:{tema:document.documentElement.dataset.theme==="light"?"claro":"oscuro",
+      modo_instalacion:state.settings.mode,
+      servidor_externo:{tipo:"github",independiente_de_la_web:true,
+        repositorio:GITHUB_REPO,propietario:"josesicomedina",
+        catalogo_api_url:state.settings.catalogUrl||null,
+        repositorio_pkg_url:state.settings.pkgUrl||null,
+        releases_url:GITHUB_RELEASES},
+      administrador:"solo-jose-propietario-del-repo"},
+    items:items};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="catalogo.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("catalogo.json descargado ("+items.length+" entradas)");
+});
+$("clearList").addEventListener("click",function(){ state.list={}; render(); toast("Lista vaciada"); });
+
+/* ===== Descargas: cola, progreso, estados (simulación del flujo web) ===== */
+function startDownload(it,opts){
+  opts=opts||{};
+  var d=state.downloads[it.id];
+  if(d && (d.state==="descargando"||d.state==="instalando")){
+    if(!opts.silent) toast(it.name+" ya está en la cola");
+    if(!opts.noGoto) gotoCat("descargas"); return;
+  }
+  state.downloads[it.id]={item:it,progress:0,state:"en cola",timer:null,
+    mode:state.settings.mode,
+    origin:downloadOriginLabel()};
+  if(!opts.silent) toast(it.name+(updateStatus(it).key==="update"?" · actualización":"")+(state.settings.mode==="manual"
+    ?" en cola · descarga manual desde GitHub Releases"
+    :" en cola · instalación automática vía GoldHEN"));
+  renderDownloads(); pumpQueue(); if(!opts.noGoto) gotoCat("descargas");
+}
+function pumpQueue(){
+  var active=Object.keys(state.downloads).some(function(id){
+    var s=state.downloads[id].state; return s==="descargando"||s==="instalando"; });
+  if(active) return;
+  var nextId=Object.keys(state.downloads).filter(function(id){
+    return state.downloads[id].state==="en cola"; })[0];
+  if(!nextId) return;
+  var d=state.downloads[nextId];
+  d.state="descargando"; renderDownloads();
+  d.timer=setInterval(function(){
+    d.progress+=Math.random()*9+4;
+    if(d.progress>=70 && d.state==="descargando" && d.mode!=="manual"){ d.state="instalando"; }
+    if(d.progress>=100){
+      d.progress=100; clearInterval(d.timer);
+      d.state = d.mode==="manual" ? "listo-manual" : "completado";
+      state.installed[d.item.id]=catalogVersion(d.item)||"—";
+      d.item.installed=true; renderUpdates(); updateRail();
+      if(state.cat==="actualizaciones") render();
+      toast(d.mode==="manual"
+        ? d.item.name+" descargada · lista para instalación manual (simulación)"
+        : d.item.name+" instalada en tu PS4 (simulación)");
+      renderDownloads(); pumpQueue(); return;
+    }
+    renderDownloads();
+  },420);
+}
+function cancelDownload(id){
+  var d=state.downloads[id]; if(!d) return;
+  clearInterval(d.timer); d.state="cancelado"; renderDownloads(); pumpQueue();
+}
+function retryDownload(id){
+  var d=state.downloads[id]; if(!d) return;
+  d.progress=0; d.state="en cola"; renderDownloads(); pumpQueue();
+}
+function removeDownload(id){ cancelDownload(id); delete state.downloads[id]; renderDownloads(); }
+
+function renderDownloads(){
+  var ids=Object.keys(state.downloads);
+  $("menuCountDl").textContent=ids.length;
+  $("heroDlCount").textContent=ids.length?("("+ids.length+")"):"";
+  $("dlEmpty").style.display=ids.length?"none":"";
+  $("dlModeNote").innerHTML="Modo actual: <b>"+(state.settings.mode==="manual"
+    ?"✋ Manual</b> — descarga de GitHub Releases (o fuente oficial) y tú instalas en Package Installer."
+    :"⚡ Automática</b> — descarga de GitHub Releases (o fuente oficial) e instala vía GoldHEN RPI.")
+    +" Servidor externo: <b>"+esc(downloadOriginLabel())+"</b>. Cámbialo en <b>Ajustes</b> (L1/R1).";
+  $("dlList").innerHTML=ids.map(function(id){
+    var d=state.downloads[id], it=d.item, pct=Math.round(d.progress);
+    var label={ "en cola":"En cola…",
+      "descargando":"Descargando desde "+esc(d.origin||"la fuente oficial")+"… "+pct+"%",
+      "instalando":"Instalando en la PS4 vía GoldHEN (automática)… "+pct+"%",
+      "completado":'<span class="ok">✓ Instalado automáticamente · listo en el menú de tu PS4</span>',
+      "listo-manual":'<span class="ok">✓ Descargado · listo para instalación manual en Package Installer</span>',
+      "cancelado":'<span class="err">Cancelado</span>',
+      "error":'<span class="err">Error de conexión con la PS4</span>' }[d.state];
+    var barCls = (d.state==="completado"||d.state==="listo-manual")?"done"
+      :(d.state==="cancelado"||d.state==="error")?"error":"";
+    var actions="";
+    if(d.state==="descargando"||d.state==="instalando"||d.state==="en cola")
+      actions='<button class="btn" data-dl="cancel" data-id="'+id+'">Cancelar</button>';
+    if(d.state==="cancelado"||d.state==="error")
+      actions='<button class="btn btn-green" data-dl="retry" data-id="'+id+'">Reintentar</button>'
+             +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
+    if(d.state==="completado"||d.state==="listo-manual")
+      actions='<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">Fuente oficial ↗</a>'
+             +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
+    return '<div class="dl-item">'
+      +'<div class="dl-ico" style="'+coverBg(it.hue)+'">'+esc(it.glyph)+'</div>'
+      +'<div class="dl-main"><b>'+esc(it.name)+'</b>'
+      +'<div class="dl-state">Modo: <b>'+(d.mode==="manual"?"✋ Manual":"⚡ Automática")+'</b> · Origen: '+esc(d.origin||"fuente oficial")+'</div>'
+      +'<div class="dl-state">'+label+'</div>'
+      +'<div class="bar '+barCls+'" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de '+esc(it.name)+'"><i style="width:'+pct+'%"></i></div></div>'
+      +'<div class="dl-actions">'+actions+'</div></div>';
+  }).join("");
+}
+$("dlList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-dl]"); if(!b) return;
+  var id=b.getAttribute("data-id"), act=b.getAttribute("data-dl");
+  if(act==="cancel") cancelDownload(id);
+  if(act==="retry") retryDownload(id);
+  if(act==="remove") removeDownload(id);
+});
+$("testConn").addEventListener("click",function(){
+  var ip=$("ps4ip").value.trim(), port=$("ps4port").value.trim()||"12800";
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)){
+    $("connNote").innerHTML="Escribe la IP de tu PS4, por ejemplo <b>192.168.1.50</b>. La ves en <b>Ajustes → Red → Ver estado de conexión</b>.";
+    return;
+  }
+  $("connNote").innerHTML="Guardada <b>"+esc(ip)+":"+esc(port)+"</b> para el PKG. En la web no se envía nada a la consola: "
+    +"la conexión real con el instalador remoto de GoldHEN se hará desde la app instalada, en tu red local.";
+  toast("PS4 configurada: "+ip+":"+port);
+});
+
+/* ===== Navegación / filtros ===== */
+function gotoCat(cat,opts){
+  opts=opts||{};
+  if(cat==="categorias") cat="todo";
+  state.cat=cat; render();
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var target=(cat==="descargas"||cat==="milista"||cat==="ajustes")?$(cat):grid;
+  if(opts.dir&&target&&!reduce){
+    target.classList.remove("enter-next","enter-prev");
+    void target.offsetWidth;
+    target.classList.add(opts.dir>0?"enter-next":"enter-prev");
+  }
+  if(cat!=="descargas"&&cat!=="milista"&&cat!=="ajustes"&&!opts.noScroll){
+    $("catalogo").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  }
+  if(opts.focusRail){
+    var a=document.querySelector('#mainMenu .menu-item[aria-current="page"]');
+    if(a) a.focus({preventScroll:true});
+  }
+}
+function cycleSection(dir){
+  var i=SECTIONS.indexOf(state.cat); if(i<0) i=0;
+  var next=SECTIONS[(i+dir+SECTIONS.length)%SECTIONS.length];
+  var btn=$(dir>0?"btnR1":"btnL1");
+  btn.classList.add("pressed");
+  setTimeout(function(){ btn.classList.remove("pressed"); },190);
+  var focusRail=!!(document.activeElement&&document.activeElement.classList
+    &&document.activeElement.classList.contains("menu-item"));
+  gotoCat(next,{dir:dir,focusRail:focusRail});
+}
+document.querySelectorAll("#mainMenu .menu-item").forEach(function(t){
+  t.addEventListener("click",function(){ gotoCat(t.getAttribute("data-menu")); }); });
+$("btnL1").addEventListener("click",function(){ cycleSection(-1); });
+$("btnR1").addEventListener("click",function(){ cycleSection(1); });
+$("mainMenu").addEventListener("keydown",function(e){
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+  e.preventDefault();
+  cycleSection(e.key==="ArrowRight"?1:-1);
+});
+/* Gesto lateral sobre el catálogo: deslizar a la izquierda avanza (R1), a la derecha retrocede (L1). */
+var swipeX=null,swipeY=null;
+grid.addEventListener("touchstart",function(e){
+  swipeX=e.changedTouches[0].clientX; swipeY=e.changedTouches[0].clientY;
+},{passive:true});
+grid.addEventListener("touchend",function(e){
+  if(swipeX===null) return;
+  var dx=e.changedTouches[0].clientX-swipeX, dy=e.changedTouches[0].clientY-swipeY;
+  swipeX=swipeY=null;
+  if(Math.abs(dx)>80&&Math.abs(dy)<60) cycleSection(dx<0?1:-1);
+},{passive:true});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){ gotoCat(b.getAttribute("data-goto")); }); });
+function clearSearch(focus){
+  state.q=""; $("search").value=""; $("searchClear").hidden=true;
+  if(state.cat==="descargas"||state.cat==="milista"||state.cat==="ajustes") state.cat="todo";
+  render(); if(focus) $("search").focus();
+}
+$("search").addEventListener("input",function(e){
+  state.q=e.target.value.trim();
+  $("searchClear").hidden=!state.q;
+  if(state.q) state.cat="todo";
+  render();
+});
+$("search").addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ clearSearch(true); }
+  if(e.key==="Enter"){ e.preventDefault();
+    var first=grid.querySelector(".card"); if(first) first.focus(); }
+});
+$("searchClear").addEventListener("click",function(){ clearSearch(true); });
+$("emptyClear").addEventListener("click",function(){ state.cat="todo"; clearSearch(true); });
+document.addEventListener("keydown",function(e){
+  var tag=(document.activeElement&&document.activeElement.tagName)||"";
+  var typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"
+    ||(document.activeElement&&document.activeElement.isContentEditable);
+  if(!typing&&!dlg.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(e.key==="PageUp"||e.key==="q"||e.key==="Q"||e.key==="["){
+      e.preventDefault(); cycleSection(-1); return;
+    }
+    if(e.key==="PageDown"||e.key==="e"||e.key==="E"||e.key==="]"){
+      e.preventDefault(); cycleSection(1); return;
+    }
+  }
+  if((e.key==="/"&&!typing)
+     ||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){
+    e.preventDefault(); $("search").focus(); $("search").select();
+  }
+});
+/* Mando (DualShock/DualSense y similares): L1/R1 cambian de sección sin recargar. */
+window.addEventListener("gamepadconnected",function(){
+  toast("Mando conectado: L1/R1 cambian de sección, ✕ selecciona, △ busca");
+});
+var padPrev={};
+function moveCardFocus(delta){
+  var cards=Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  if(!cards.length) return;
+  var i=cards.indexOf(document.activeElement);
+  var next=i<0?cards[0]:cards[Math.max(0,Math.min(cards.length-1,i+delta))];
+  if(next) next.focus();
+}
+function pollPad(){
+  var pads=(navigator.getGamepads?navigator.getGamepads():[])||[];
+  for(var p=0;p<pads.length;p++){
+    var pad=pads[p]; if(!pad) continue;
+    var prev=padPrev[p]||[];
+    var pressed=pad.buttons.map(function(b){ return !!b.pressed; });
+    var hit=function(i){ return pressed[i]&&!prev[i]; };
+    if(hit(4)) cycleSection(-1);              /* L1 */
+    if(hit(5)) cycleSection(1);               /* R1 */
+    if(hit(3)){ $("search").focus(); $("search").select(); }   /* △ */
+    if(hit(1)){ if(dlg.open) dlg.close(); else gotoCat("destacados",{dir:-1}); } /* ○ */
+    if(hit(0)){                               /* ✕ */
+      var a=document.activeElement;
+      if(a&&a.classList&&a.classList.contains("card")) openDetail(byId(a.getAttribute("data-id")));
+      else if(a&&(a.tagName==="BUTTON"||a.tagName==="A")) a.click();
+      else moveCardFocus(0);
+    }
+    if(hit(2)){                               /* □ mi lista */
+      var c=document.activeElement;
+      if(c&&c.classList&&c.classList.contains("card")) toggleList(byId(c.getAttribute("data-id")));
+    }
+    var cards=grid.querySelectorAll(".card");
+    var cols=cards.length?Math.max(1,Math.round(grid.offsetWidth/(cards[0].offsetWidth+18))):1;
+    if(hit(14)) moveCardFocus(-1);
+    if(hit(15)) moveCardFocus(1);
+    if(hit(12)) moveCardFocus(-cols);
+    if(hit(13)) moveCardFocus(cols);
+    padPrev[p]=pressed;
+  }
+  requestAnimationFrame(pollPad);
+}
+requestAnimationFrame(pollPad);
+$("sort").addEventListener("change",function(e){ state.sort=e.target.value; render(); });
+
+grid.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");
+  var card=e.target.closest(".card");
+  if(b){
+    var it=byId(b.getAttribute("data-id")); if(!it) return;
+    var act=b.getAttribute("data-act");
+    if(act==="install") startDownload(it);
+    if(act==="detail") openDetail(it);
+    if(act==="list") toggleList(it);
+    if(act==="remove"&&state.admin){
+      if(b.dataset.armed!=="1"){
+        b.dataset.armed="1"; b.textContent="¿Seguro?";
+        setTimeout(function(){ if(b.isConnected){b.dataset.armed="";b.textContent="✕";} },2600);
+        return;
+      }
+      CATALOG.splice(CATALOG.indexOf(it),1);
+      delete state.list[it.id];
+      if(state.downloads[it.id]) removeDownload(it.id);
+      render(); renderDownloads();
+      toast(it.name+" quitada del catálogo (administrador)");
+    }
+    return;
+  }
+  if(card) openDetail(byId(card.getAttribute("data-id")));
+});
+grid.addEventListener("keydown",function(e){
+  var card=e.target.closest(".card"); if(!card) return;
+  if(e.key==="Enter"){ openDetail(byId(card.getAttribute("data-id"))); return; }
+  var cards=Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var i=cards.indexOf(card), cols=Math.max(1,Math.round(grid.offsetWidth/(cards[0].offsetWidth+18)));
+  var next=null;
+  if(e.key==="ArrowRight") next=cards[i+1];
+  if(e.key==="ArrowLeft") next=cards[i-1];
+  if(e.key==="ArrowDown") next=cards[i+cols];
+  if(e.key==="ArrowUp") next=cards[i-cols];
+  if(next){ e.preventDefault(); next.focus(); }
+});
+
+/* ===== Ajustes: servidor externo, modo y administrador ===== */
+function hostOf(url){ try{ return new URL(url).host; }catch(e){ return url; } }
+function isGithubReleases(url){ return /github\.com\/josesicomedina\/sicorz-store\/releases\/?$/.test(String(url||"")); }
+function downloadOriginLabel(){
+  if(isGithubReleases(state.settings.pkgUrl)) return "GitHub Releases · josesicomedina/sicorz-store (o fuente oficial)";
+  return state.settings.pkgUrl ? "servidor externo ("+hostOf(state.settings.pkgUrl)+")" : "fuente oficial del autor";
+}
+function checkCatalog(){
+  var url=state.settings.catalogUrl, st=$("serverStatus");
+  if(!url){ st.textContent="Sin configurar"; st.classList.remove("ok"); return; }
+  st.textContent="Comprobando GitHub…"; st.classList.remove("ok");
+  fetch(url,{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(data){
+    var entries=data.entries||data.items||[];
+    var n=entries.length;
+    entries.forEach(function(en){
+      if(!en||typeof en!=="object") return;
+      var ver=en.version||en.version_catalogo||en.ver||null;
+      if(!ver&&en.tamano){ var mm=String(en.tamano).match(/v\s*([0-9]+(?:\.[0-9]+)*)/i); if(mm) ver=mm[1]; }
+      if(!ver) return;
+      ver=String(ver).replace(/^v/i,"");
+      var match=CATALOG.filter(function(it){
+        return (en.id&&it.id===en.id)||norm(it.name)===norm(en.nombre||en.name||"");
+      })[0];
+      if(match) state.remoteVersions[match.id]=ver;
+    });
+    var now=new Date();
+    state.catalogCheckedAt=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+    renderUpdates(); updateRail();
+    if(["descargas","milista","ajustes"].indexOf(state.cat)===-1) render();
+    st.textContent="● Conectado · GitHub"; st.classList.add("ok");
+    $("serverNote").innerHTML="<b>Conectado a GitHub.</b> Catálogo <b>"+esc(data.store||"SICORZ STORE")
+      +"</b> v"+esc(data.version||data.version_catalogo||"?")+" con <b>"+n+"</b> entrada"+(n===1?"":"s")
+      +" en <b>Catalogo.json</b> (C mayúscula). Solo <b>Jose (@josesicomedina)</b>, propietario del repo, "
+      +"puede agregar o quitar; las descargas PKG irán en <b>Releases</b> o a la fuente oficial.";
+  }).catch(function(){
+    st.textContent="GitHub configurado · sin comprobar"; st.classList.remove("ok");
+    $("serverNote").innerHTML="<b>GitHub configurado por defecto</b> (josesicomedina/sicorz-store), pero ahora "
+      +"no se ha podido comprobar el catálogo desde este navegador. Revisa la conexión y que el archivo se "
+      +"llama <b>Catalogo.json</b> con C mayúscula; las descargas siguen derivándose a Releases o a la fuente oficial.";
+  });
+}
+function validServerUrl(v){
+  if(!v) return true;
+  try{ var u=new URL(v);
+    return u.protocol==="https:"||u.hostname==="localhost"||u.hostname==="127.0.0.1";
+  }catch(e){ return false; }
+}
+function applyModeUI(){
+  document.querySelectorAll("[data-mode]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===state.settings.mode));
+  });
+}
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.settings.mode=b.getAttribute("data-mode");
+    applyModeUI(); render(); renderDownloads();
+    toast(state.settings.mode==="manual"
+      ?"Instalación manual: descarga y tú confirmas en Package Installer"
+      :"Instalación automática vía GoldHEN RPI");
+  });
+});
+$("saveSettings").addEventListener("click",function(){
+  var catalogUrl=$("catalogUrl").value.trim(), pkgUrl=$("pkgUrl").value.trim();
+  if(!validServerUrl(catalogUrl)||!validServerUrl(pkgUrl)){
+    $("serverNote").innerHTML="<b>URL no válida:</b> usa https:// (o localhost para pruebas) en el servidor externo.";
+    return;
+  }
+  state.settings.catalogUrl=catalogUrl; state.settings.pkgUrl=pkgUrl;
+  renderDownloads();
+  if(catalogUrl){ checkCatalog(); }
+  else{
+    var st=$("serverStatus"); st.textContent="Sin configurar"; st.classList.remove("ok");
+    $("serverNote").innerHTML="Sin catálogo externo: cada descarga se deriva a la <b>fuente oficial</b> de cada autor. "
+      +"El servidor por defecto es tu GitHub: <b>"+esc(GITHUB_CATALOG)+"</b>.";
+  }
+  toast("Ajustes del servidor guardados");
+});
+$("checkCatalog").addEventListener("click",function(){
+  state.settings.catalogUrl=$("catalogUrl").value.trim();
+  state.settings.pkgUrl=$("pkgUrl").value.trim();
+  checkCatalog(); renderDownloads();
+});
+function applyAdminUI(){
+  $("anadir").hidden=!state.admin;
+  $("anadirLocked").hidden=state.admin;
+  $("adminLocked").hidden=state.admin;
+  $("adminUnlocked").hidden=!state.admin;
+}
+$("adminUnlock").addEventListener("click",function(){
+  if($("adminPin").value.trim()==="1405"){
+    state.admin=true; $("adminPin").value=""; $("adminError").textContent="";
+    applyAdminUI(); render();
+    toast("Administrador activo: ya puedes agregar y quitar del catálogo");
+  }else{
+    $("adminError").textContent="PIN incorrecto. Es el PIN de demostración del prototipo (1405); en el servidor real irá login seguro solo para Jose.";
+  }
+});
+$("adminPin").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){ e.preventDefault(); $("adminUnlock").click(); }
+});
+$("adminLock").addEventListener("click",function(){
+  state.admin=false; applyAdminUI(); render();
+  toast("Sesión de administrador cerrada");
+});
+
+/* ===== Añadir entrada legal al catálogo (solo administrador) ===== */
+$("addForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!state.admin){ toast("Solo el administrador (Jose) puede agregar al catálogo"); return; }
+  var f=new FormData(e.target);
+  var name=String(f.get("name")).trim();
+  var it={
+    id:"custom-"+Date.now(), type:String(f.get("type")), cat:String(f.get("cat")),
+    name:name, author:String(f.get("author")).trim(), size:"PKG",
+    version:String(f.get("version")||"").trim().replace(/^v/i,"")||null,
+    desc:String(f.get("desc")).trim()||"Entrada añadida por Jose al catálogo de SICORZ STORE.",
+    url:String(f.get("url")).trim(),
+    hue:Math.floor(Math.random()*360), isNew:true, tags:"añadido por jose",
+    glyph:name.replace(/[^A-Za-zÁÉÍÓÚÑ0-9 ]/g,"").split(" ").map(function(w){return w[0]||"";}).join("").slice(0,2).toUpperCase()||"★"
+  };
+  CATALOG.unshift(it);
+  state.list[it.id]=true;
+  e.target.reset();
+  gotoCat(CATMAP[it.cat]||(it.type==="juego"?"juegos":"apps"));
+  toast(name+" añadida al catálogo y a tu lista");
+});
+
+/* ===== Tema claro / oscuro persistente ===== */
+function applyTheme(theme,save){
+  theme = theme==="light" ? "light" : "dark";
+  document.documentElement.dataset.theme=theme;
+  $("themeColor").setAttribute("content",theme==="light"?"#f7f9ff":"#070b16");
+  $("themeToggle").textContent = theme==="light" ? "☾ Oscuro" : "☀ Claro";
+  document.querySelectorAll("[data-theme-choice]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-choice")===theme));
+  });
+  if(save){
+    try{ localStorage.setItem("sicorz-theme",theme); }catch(e){}
+    toast(theme==="light"?"Tema claro guardado":"Tema oscuro guardado");
+  }
+}
+$("themeToggle").addEventListener("click",function(){
+  applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light",true);
+});
+document.querySelectorAll("[data-theme-choice]").forEach(function(b){
+  b.addEventListener("click",function(){ applyTheme(b.getAttribute("data-theme-choice"),true); });
+});
+applyTheme(document.documentElement.dataset.theme,false);
+
+/* Reloj estilo consola */
+function tick(){
+  var d=new Date();
+  $("clock").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+}
+tick(); setInterval(tick,30000);
+
+$("catalogUrl").value=state.settings.catalogUrl;
+$("pkgUrl").value=state.settings.pkgUrl;
+applyModeUI(); applyAdminUI(); render(); renderDownloads(); checkCatalog();
+</script>
+</body>
+</html>
