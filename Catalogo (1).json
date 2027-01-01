@@ -1,0 +1,407 @@
+{
+  "store": "SICORZ STORE",
+  "version": "0.3",
+  "install_mode_default": "auto",
+  "entries": [
+    {
+      "id": "apollo-save-tool",
+      "name": "Apollo Save Tool",
+      "category": "Utilidades",
+      "version": "latest",
+      "description": "Gestiona, copia y resigna partidas guardadas de PS4.",
+      "download_url": "https://api.github.com/repos/josesicomedina/sicorz-store/releases/assets/984369427",
+      "source_url": "https://github.com/bucanero/apollo-ps4/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "ps4-cheats-manager",
+      "name": "PS4 Cheats Manager",
+      "category": "Herramientas",
+      "version": "1.2.2",
+      "description": "Gestiona archivos de trucos y parches de GoldHEN.",
+      "download_url": "https://api.github.com/repos/josesicomedina/sicorz-store/releases/assets/984421114",
+      "source_url": "https://github.com/bucanero/PS4CheatsManager/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "itemzflow",
+      "name": "Itemzflow",
+      "category": "Utilidades",
+      "version": "1.08",
+      "description": "Gestor de biblioteca y menú alternativo para PS4.",
+      "download_url": "",
+      "source_url": "https://github.com/LightningMods/Itemzflow/releases/tag/1.08",
+      "source": "oficial"
+    },
+    {
+      "id": "ps4-store",
+      "name": "PS4 Homebrew Store",
+      "category": "Utilidades",
+      "version": "4.7",
+      "description": "Tienda de homebrew de LightningMods para instalar desde la consola.",
+      "download_url": "",
+      "source_url": "https://github.com/LightningMods/PS4-Store/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "ps4-xplorer",
+      "name": "PS4-Xplorer",
+      "category": "Utilidades",
+      "version": "2.03",
+      "description": "Explorador de archivos para copiar, mover y borrar en PS4 y USB.",
+      "download_url": "",
+      "source_url": "https://github.com/Lapy055/PS4-Xplorer",
+      "source": "oficial"
+    },
+    {
+      "id": "ps4-player",
+      "name": "PS4 Player",
+      "category": "Multimedia",
+      "version": "1.08",
+      "description": "Reproductor de vídeo homebrew para archivos MP4 y MOV.",
+      "download_url": "",
+      "source_url": "https://github.com/Lapy055/PS4Player",
+      "source": "oficial"
+    },
+    {
+      "id": "remote-package-installer",
+      "name": "Remote Package Installer",
+      "category": "Utilidades",
+      "version": "1.02",
+      "description": "Instala paquetes PKG en la PS4 desde la red local.",
+      "download_url": "",
+      "source_url": "https://github.com/flatz/ps4_remote_pkg_installer",
+      "source": "oficial"
+    },
+    {
+      "id": "remote-pkg-installer-nextgen",
+      "name": "Remote PKG Installer NextGen",
+      "category": "Utilidades",
+      "version": "0.0.10",
+      "description": "Instalador remoto de PKG con panel y cola de transferencias.",
+      "download_url": "",
+      "source_url": "https://github.com/AldySan/ps4_remote_pkg_installer_nextgen",
+      "source": "oficial"
+    },
+    {
+      "id": "payload-guest",
+      "name": "PS4 Payload Guest",
+      "category": "Herramientas",
+      "version": "0.98",
+      "description": "Carga payloads guardados en el disco de la PS4.",
+      "download_url": "https://api.github.com/repos/josesicomedina/sicorz-store/releases/assets/984419935",
+      "source_url": "https://github.com/Al-Azif/ps4-payload-guest/releases/tag/v0.98",
+      "source": "oficial"
+    },
+    {
+      "id": "ps4hub",
+      "name": "PS4Hub",
+      "category": "Utilidades",
+      "version": "1.31",
+      "description": "Panel con explorador NTFS, instalador PKG y receptor por red.",
+      "download_url": "https://api.github.com/repos/josesicomedina/sicorz-store/releases/assets/984418912",
+      "source_url": "https://github.com/laroping/ps4hub/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "orbiskit",
+      "name": "OrbisKit",
+      "category": "Utilidades",
+      "version": "1.04",
+      "description": "Utilidad todo en uno: archivos, instalador PKG y reproductor.",
+      "download_url": "",
+      "source_url": "https://store.brewology.com/ps4/orbiskit/changelog/",
+      "source": "oficial"
+    },
+    {
+      "id": "ps-mtp-explorer",
+      "name": "PS MTP Explorer",
+      "category": "Utilidades",
+      "version": "1.01",
+      "description": "Explora y transfiere archivos entre móvil USB, USB y disco interno.",
+      "download_url": "",
+      "source_url": "https://github.com/nueex/ps-mtp-explorer/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "goldhen",
+      "name": "GoldHEN",
+      "category": "Herramientas",
+      "version": "2.4b18",
+      "description": "Homebrew Enabler con menú de trucos, plugins e instalación remota. Es payload, no PKG.",
+      "download_url": "",
+      "source_url": "https://github.com/GoldHEN/GoldHEN/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "goldhen-plugins",
+      "name": "GoldHEN Plugins",
+      "category": "Herramientas",
+      "version": "latest",
+      "description": "Plugins oficiales de GoldHEN: FPS, parches y ajustes de mando.",
+      "download_url": "",
+      "source_url": "https://github.com/GoldHEN/GoldHEN_Plugins_Repository/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "orbis-toolbox",
+      "name": "Orbis Toolbox",
+      "category": "Herramientas",
+      "version": "1.0.1190",
+      "description": "Herramientas de sistema integradas en la interfaz de PS4. Es payload, no PKG.",
+      "download_url": "",
+      "source_url": "https://github.com/OSM-Made/Orbis-Toolbox",
+      "source": "oficial"
+    },
+    {
+      "id": "onefamily",
+      "name": "OneFamily",
+      "category": "Herramientas",
+      "version": "latest",
+      "description": "Soporte de mandos DualSense y otros controles en PS4.",
+      "download_url": "",
+      "source_url": "https://github.com/ChiricoG/OneFamily/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "retroarch-ps4",
+      "name": "RetroArch PS4",
+      "category": "Emuladores",
+      "version": "latest",
+      "description": "Frontend de emulación con muchos cores. Usa solo copias propias.",
+      "download_url": "",
+      "source_url": "https://github.com/gen04177/rarch-ps4",
+      "source": "oficial"
+    },
+    {
+      "id": "dolphinps4",
+      "name": "DolphinPS4",
+      "category": "Emuladores",
+      "version": "04.20",
+      "description": "Emulador de GameCube y Wii para PS4. Usa solo copias propias.",
+      "download_url": "",
+      "source_url": "https://github.com/iHaiDeeZ/DolphinPS4/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "harissa64",
+      "name": "Harissa64",
+      "category": "Emuladores",
+      "version": "0.3.2",
+      "description": "Emulador de Nintendo 64 para PS4. No incluye ROMs.",
+      "download_url": "",
+      "source_url": "https://store.brewology.com/ps4/harissa64/changelog/",
+      "source": "oficial"
+    },
+    {
+      "id": "pnes",
+      "name": "pNES",
+      "category": "Emuladores",
+      "version": "6.7",
+      "description": "Emulador de NES de la familia pEMU. Usa solo copias propias.",
+      "download_url": "",
+      "source_url": "https://github.com/Cpasjuste/pemu/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "psnes",
+      "name": "pSNES",
+      "category": "Emuladores",
+      "version": "6.7",
+      "description": "Emulador de Super Nintendo basado en Snes9x.",
+      "download_url": "",
+      "source_url": "https://github.com/Cpasjuste/pemu/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "pfbneo",
+      "name": "pFBNEO",
+      "category": "Emuladores",
+      "version": "6.7.1",
+      "description": "Emulador arcade FinalBurn Neo para PS4.",
+      "download_url": "",
+      "source_url": "https://github.com/Cpasjuste/pemu/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "pgen",
+      "name": "pGEN",
+      "category": "Emuladores",
+      "version": "latest",
+      "description": "Emulador de Mega Drive/Genesis de la familia pEMU.",
+      "download_url": "",
+      "source_url": "https://github.com/Cpasjuste/pemu/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "pgba",
+      "name": "pGBA",
+      "category": "Emuladores",
+      "version": "latest",
+      "description": "Emulador de Game Boy Advance con core mGBA.",
+      "download_url": "",
+      "source_url": "https://github.com/Cpasjuste/pemu/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "freedoom",
+      "name": "Freedoom: Fase 1",
+      "category": "Juegos",
+      "version": "1.5",
+      "description": "Juego libre completo (Fase 1) para el motor de Doom, datos incluidos, PKG oficial del port PS4.",
+      "download_url": "https://api.github.com/repos/gen04177/freedoom-ps4/releases/assets/497225116",
+      "source_url": "https://github.com/gen04177/freedoom-ps4/releases/tag/freedoom-v1.5",
+      "source": "oficial"
+    },
+    {
+      "id": "freedoom2",
+      "name": "Freedoom: Fase 2",
+      "category": "Juegos",
+      "version": "1.5",
+      "description": "Segunda fase libre de Freedoom, 32 niveles, datos incluidos, PKG oficial del port PS4.",
+      "download_url": "https://api.github.com/repos/gen04177/freedoom-ps4/releases/assets/497225488",
+      "source_url": "https://github.com/gen04177/freedoom-ps4/releases/tag/freedoom-v1.5",
+      "source": "oficial"
+    },
+    {
+      "id": "openarena",
+      "name": "OpenArena",
+      "category": "Juegos",
+      "version": "1.8",
+      "description": "Shooter libre ioQuake3. PKG oficial; datos libres de OpenArena en /data/ioq3/baseoa, sin Quake comercial.",
+      "download_url": "https://api.github.com/repos/Mayo1970/ioQuake3-PS4/releases/assets/576580302",
+      "source_url": "https://github.com/Mayo1970/ioQuake3-PS4/releases/tag/1.8",
+      "source": "oficial"
+    },
+    {
+      "id": "ioquake3",
+      "name": "ioQuake3",
+      "category": "Juegos",
+      "version": "1.8",
+      "description": "Motor ioQuake3 PS4. PKG oficial; requiere tus datos originales de Quake III en /data/ioq3/baseq3.",
+      "download_url": "https://api.github.com/repos/Mayo1970/ioQuake3-PS4/releases/assets/576579976",
+      "source_url": "https://github.com/Mayo1970/ioQuake3-PS4/releases/tag/1.8",
+      "source": "oficial"
+    },
+    {
+      "id": "supertuxkart",
+      "name": "SuperTuxKart",
+      "category": "Juegos",
+      "version": "0.11.0",
+      "description": "Juego libre de karts, paquete standalone completo para PS4 (1,1 GB).",
+      "download_url": "https://api.github.com/repos/shitastical/supertuxkart-ps4/releases/assets/774388834",
+      "source_url": "https://github.com/shitastical/supertuxkart-ps4/releases/tag/v0.11.0",
+      "source": "oficial"
+    },
+    {
+      "id": "opentyrian",
+      "name": "OpenTyrian",
+      "category": "Juegos",
+      "version": "1.01",
+      "description": "Port del shooter clásico OpenTyrian para PS4.",
+      "download_url": "",
+      "source_url": "https://github.com/Cpasjuste/opentyrian/tree/ps4",
+      "source": "oficial"
+    },
+    {
+      "id": "fallout2-ce",
+      "name": "Fallout 2 CE",
+      "category": "Juegos",
+      "version": "build-20",
+      "description": "Motor Community Edition; requiere los datos de tu copia de Fallout 2.",
+      "download_url": "",
+      "source_url": "https://store.brewology.com/ps4/fallout-2-ce/",
+      "source": "oficial"
+    },
+    {
+      "id": "doom3-ps4",
+      "name": "Doom 3 PS4",
+      "category": "Juegos",
+      "version": "0.18.0",
+      "description": "Port experimental; no incluye datos del juego original.",
+      "download_url": "",
+      "source_url": "https://store.brewology.com/ps4/doom-3/",
+      "source": "oficial"
+    },
+    {
+      "id": "play-4-now",
+      "name": "Play 4 Now",
+      "category": "Streaming",
+      "version": "1.29",
+      "description": "Cliente homebrew de GeForce NOW para PS4.",
+      "download_url": "",
+      "source_url": "https://github.com/J04N-57/Play_4_Now",
+      "source": "oficial"
+    },
+    {
+      "id": "orbiscast",
+      "name": "OrbisCast",
+      "category": "Streaming",
+      "version": "latest",
+      "description": "Emite desde la PS4 a Twitch, YouTube o servidor RTMP.",
+      "download_url": "",
+      "source_url": "https://github.com/thedavidweng/orbiscast",
+      "source": "oficial"
+    },
+    {
+      "id": "moonlight-ps4",
+      "name": "Moonlight PS4",
+      "category": "Streaming",
+      "version": "1.1.0",
+      "description": "Cliente Moonlight para jugar desde tu PC con Sunshine/GameStream.",
+      "download_url": "",
+      "source_url": "https://github.com/nawafalfardan6-design/Moonlight-ps4/releases/tag/v1.1.0-modern.1",
+      "source": "oficial"
+    },
+    {
+      "id": "v7-player-lite",
+      "name": "V7 Player Lite",
+      "category": "Multimedia",
+      "version": "latest",
+      "description": "Reproductor para tus fuentes propias: Jellyfin, Emby, Stremio y archivos locales.",
+      "download_url": "",
+      "source_url": "https://github.com/realityofai32-stack/PS4-IPTV-STREMIO/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "stremio-ps4",
+      "name": "Stremio PS4",
+      "category": "Multimedia",
+      "version": "latest",
+      "description": "Cliente Stremio no oficial; no aloja ni proporciona contenido.",
+      "download_url": "",
+      "source_url": "https://github.com/Navinas3460/Stremio-PS4",
+      "source": "oficial"
+    },
+    {
+      "id": "openorbis-toolchain",
+      "name": "OpenOrbis PS4 Toolchain",
+      "category": "Desarrollo",
+      "version": "0.5.3",
+      "description": "Herramientas de PC para crear homebrew de PS4 sin SDK oficial.",
+      "download_url": "",
+      "source_url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases",
+      "source": "oficial"
+    },
+    {
+      "id": "ps4-pkg-tool",
+      "name": "PS4 PKG Tool",
+      "category": "Desarrollo",
+      "version": "latest",
+      "description": "Aplicación de PC para gestionar tu colección de PKG.",
+      "download_url": "",
+      "source_url": "https://github.com/pearlxcore/PS4PKGTool",
+      "source": "oficial"
+    },
+    {
+      "id": "orbispkgtool",
+      "name": "OrbisPkgTool",
+      "category": "Desarrollo",
+      "version": "latest",
+      "description": "Herramienta de PC para leer, extraer y crear paquetes PKG.",
+      "download_url": "",
+      "source_url": "https://github.com/pearlxcore/OrbisPkgTool/releases",
+      "source": "oficial"
+    }
+  ]
+}
