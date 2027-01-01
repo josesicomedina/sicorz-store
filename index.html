@@ -1211,16 +1211,27 @@ function triggerPkgDownload(d){
     d.error="El catálogo no proporciona una URL directa de PKG para este elemento.";
     renderDownloads(); return;
   }
-  try{
+  d.state="resolviendo-enlace"; renderDownloads();
+  var resolveUrl=/^https:\/\/api\.github\.com\/repos\/[^/]+\/[^/]+\/releases\/assets\/\d+/.test(url)
+    ?fetch(url,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
+       if(!r.ok) throw new Error("GitHub API HTTP "+r.status);
+       return r.json();
+     }).then(function(data){
+       if(!data.browser_download_url) throw new Error("GitHub no devolvió el enlace del archivo.");
+       return data.browser_download_url;
+     })
+    :Promise.resolve(url);
+  resolveUrl.then(function(downloadUrl){
     var a=document.createElement("a");
-    a.href=url; a.rel="noopener"; a.referrerPolicy="no-referrer"; a.download="";
+    a.href=downloadUrl; a.rel="noopener"; a.referrerPolicy="no-referrer";
     document.body.appendChild(a); a.click(); a.remove();
-    d.state="descarga-iniciada"; d.progress=100; d.error="";
+    d.state="descarga-iniciada"; d.progress=0; d.error="";
+    d.resolvedUrl=downloadUrl; renderDownloads();
+    toast("Descarga enviada al navegador: "+it.name);
+  }).catch(function(err){
+    d.state="error"; d.error="No se pudo resolver el enlace: "+String(err.message||err);
     renderDownloads();
-    toast("Descarga iniciada en el navegador: "+it.name);
-  }catch(err){
-    d.state="error"; d.error="El navegador no pudo iniciar la descarga."; renderDownloads();
-  }
+  });
 }
 function startDownload(it,opts){
   opts=opts||{};
@@ -1259,7 +1270,8 @@ function renderDownloads(){
   $("dlList").innerHTML=ids.map(function(id){
     var d=state.downloads[id], it=d.item, pct=Math.round(d.progress);
     var label={ "en cola":"En cola…",
-      "descarga-iniciada":'<span class="ok">✓ Descarga iniciada en el navegador. Consulta el progreso en sus descargas.</span>',
+      "resolviendo-enlace":"Preparando enlace de descarga…",
+      "descarga-iniciada":'<span class="ok">✓ Descarga enviada al navegador. Consulta el progreso en sus descargas.</span>',
       "sin-enlace":'<span class="err">Sin enlace directo de PKG. Abre la fuente oficial.</span>',
       "cancelado":'<span class="err">Cancelado antes de iniciar</span>',
       "no-cancelable":'<span class="err">Cancela esta descarga desde el gestor del navegador.</span>',
