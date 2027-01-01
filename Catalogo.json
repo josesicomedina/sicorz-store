@@ -19,7 +19,7 @@
       "category": "Herramientas",
       "version": "1.2.2",
       "description": "Gestiona archivos de trucos y parches de GoldHEN.",
-      "download_url": "https://github.com/bucanero/PS4CheatsManager/releases/latest/download/IV0000-CHTM00777_00-PS4CHEATSMANAGER.pkg",
+      "download_url": "https://github.com/josesicomedina/sicorz-store/releases/download/pkgs-v1/IV0000-CHTM00777_00-PS4CHEATSMANAGER.pkg",
       "source_url": "https://github.com/bucanero/PS4CheatsManager/releases",
       "source": "oficial"
     },
@@ -89,7 +89,7 @@
       "category": "Herramientas",
       "version": "0.98",
       "description": "Carga payloads guardados en el disco de la PS4.",
-      "download_url": "https://github.com/Al-Azif/ps4-payload-guest/releases/download/v0.98/IV0000-AZIF00003_00-PAYLOADGUEST0000.pkg",
+      "download_url": "https://github.com/josesicomedina/sicorz-store/releases/download/pkgs-v1/IV0000-AZIF00003_00-PAYLOADGUEST0000.pkg",
       "source_url": "https://github.com/Al-Azif/ps4-payload-guest/releases/tag/v0.98",
       "source": "oficial"
     },
@@ -99,7 +99,7 @@
       "category": "Utilidades",
       "version": "1.31",
       "description": "Panel con explorador NTFS, instalador PKG y receptor por red.",
-      "download_url": "https://github.com/laroping/ps4hub/releases/download/v1.31/ps4hub.pkg",
+      "download_url": "https://github.com/josesicomedina/sicorz-store/releases/download/pkgs-v1/ps4hub.pkg",
       "source_url": "https://github.com/laroping/ps4hub/releases",
       "source": "oficial"
     },
