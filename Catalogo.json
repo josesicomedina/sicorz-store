@@ -1,0 +1,16 @@
+{
+  "store": "SICORZ STORE",
+  "version": "0.1",
+  "install_mode_default": "auto",
+  "entries": [
+    {
+      "id": "apollo-save-tool",
+      "name": "Apollo Save Tool",
+      "category": "Utilidades",
+      "version": "latest",
+      "description": "Gestor de partidas guardadas para PS4.",
+      "download_url": "https://github.com/bucanero/apollo-ps4/releases/latest/download/IV0000-APOL00004_00-APOLLO0000000PS4.pkg",
+      "source": "oficial"
+    }
+  ]
+}
