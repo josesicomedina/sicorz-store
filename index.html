@@ -507,10 +507,9 @@ section.block{scroll-margin-top:160px}
   <!-- ===== Descargas ===== -->
   <section class="block" id="descargas">
     <h2>Descargas e instalación</h2>
-    <p class="sub">Así funcionará el sistema automatizado: pulsas <b>Instalar</b> y el paquete entra en cola,
-      se descarga, se instala y queda listo en el menú de la PS4. En esta web el flujo se simula para
-      probar la interfaz; en el PKG final se conectará al <b>instalador remoto de paquetes de GoldHEN</b>
-      (puerto 12800) en tu red local.</p>
+    <p class="sub">Con <b>Remote Package Installer</b> abierto en tu PS4, esta sección puede comprobar la conexión
+      por la red local. El puerto habitual es <b>12800</b>. La prueba solo consulta el estado de una aplicación;
+      no instala ni descarga ningún paquete.</p>
     <div class="panel">
       <div class="conn">
         <label class="field">IP de tu PS4 en casa
@@ -522,7 +521,7 @@ section.block{scroll-margin-top:160px}
         <button class="btn" id="testConn">Comprobar conexión</button>
       </div>
       <p class="note" id="connNote">La IP la ves en la PS4 en <b>Ajustes → Red → Ver estado de conexión</b>.
-        En la web no se envía nada a la consola; la conexión real se hará desde el PKG.</p>
+        La prueba envía una consulta segura a RPI; no inicia instalaciones.</p>
       <p class="note" id="dlModeNote" style="margin-top:14px"></p>
       <div id="dlList"></div>
       <p class="note" id="dlEmpty">La cola está vacía. Pulsa <b>Instalar</b> en cualquier app o juego y aparecerá aquí con su progreso.</p>
@@ -1314,13 +1313,31 @@ $("dlList").addEventListener("click",function(e){
 });
 $("testConn").addEventListener("click",function(){
   var ip=$("ps4ip").value.trim(), port=$("ps4port").value.trim()||"12800";
-  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)){
-    $("connNote").innerHTML="Escribe la IP de tu PS4, por ejemplo <b>192.168.1.50</b>. La ves en <b>Ajustes → Red → Ver estado de conexión</b>.";
+  var octets=ip.split(".").map(Number);
+  if(octets.length!==4||octets.some(function(n){return !Number.isInteger(n)||n<0||n>255;})||
+     !/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){
+    $("connNote").innerHTML="Revisa la IP (por ejemplo <b>192.168.1.50</b>) y el puerto (normalmente <b>12800</b>).";
     return;
   }
-  $("connNote").innerHTML="Guardada <b>"+esc(ip)+":"+esc(port)+"</b> para el PKG. En la web no se envía nada a la consola: "
-    +"la conexión real con el instalador remoto de GoldHEN se hará desde la app instalada, en tu red local.";
-  toast("PS4 configurada: "+ip+":"+port);
+  var endpoint="http://"+ip+":"+Number(port)+"/api/is_exists";
+  $("connNote").textContent="Comprobando Remote Package Installer en "+ip+":"+port+"…";
+  fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify({title_id:"CUSA00000"}),cache:"no-store"})
+    .then(function(r){return r.text().then(function(body){
+      var data; try{data=JSON.parse(body);}catch(e){throw new Error("Respuesta no válida del instalador (HTTP "+r.status+").");}
+      if(!r.ok) throw new Error("RPI respondió con HTTP "+r.status+".");
+      if(data.status!=="success") throw new Error(data.error||"El servidor respondió, pero no aceptó la consulta.");
+      return data;
+    });})
+    .then(function(data){
+      $("connNote").innerHTML="<b>✓ RPI conectado.</b> La PS4 responde por el puerto "+esc(String(port))+
+        ". Prueba de consulta completada; no se ha instalado ni descargado nada.";
+      toast("Conexión RPI correcta");
+    })
+    .catch(function(err){
+      $("connNote").innerHTML="<b>No se pudo conectar.</b> "+esc(err.message||String(err))+
+        " Comprueba que Remote Package Installer está abierto en la PS4, que ambos dispositivos están en la misma red y que la IP es correcta.";
+    });
 });
 
 /* ===== Navegación / filtros ===== */
