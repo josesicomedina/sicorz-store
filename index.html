@@ -1250,7 +1250,7 @@ function startDownload(it,opts){
     return;
   }
   d=state.downloads[it.id]={item:it,progress:0,state:"en cola",timer:null,
-    mode:"manual",origin:downloadOriginLabel(),error:""};
+    mode:state.settings.mode,origin:downloadOriginLabel(),error:""};
   renderDownloads(); triggerPkgDownload(d);
   if(!opts.noGoto) gotoCat("descargas");
 }
@@ -1293,7 +1293,7 @@ function renderDownloads(){
       actions='<button class="btn btn-green" data-dl="retry" data-id="'+id+'">Reintentar</button>'
              +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
     if(d.state==="descarga-iniciada"||d.state==="enlace-listo"||d.state==="no-cancelable")
-      actions='<a class="btn" href="'+esc(it.downloadUrl||it.url)+'" target="_blank" rel="noopener">Abrir enlace ↗</a>'
+      actions='<a class="btn" href="'+esc(d.resolvedUrl||it.downloadUrl||it.url)+'" target="_blank" rel="noopener">Abrir enlace ↗</a>'
              +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
     return '<div class="dl-item">'
       +'<div class="dl-ico" style="'+coverBg(it.hue)+'">'+esc(it.glyph)+'</div>'
