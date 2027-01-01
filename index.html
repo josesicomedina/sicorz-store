@@ -1203,55 +1203,47 @@ $("exportJson").addEventListener("click",function(){
 });
 $("clearList").addEventListener("click",function(){ state.list={}; render(); toast("Lista vaciada"); });
 
-/* ===== Descargas: cola, progreso, estados (simulación del flujo web) ===== */
+/* ===== Descargas reales: el navegador gestiona el archivo ===== */
+function triggerPkgDownload(d){
+  var it=d.item, url=it.downloadUrl;
+  if(!url){
+    d.state="sin-enlace";
+    d.error="El catálogo no proporciona una URL directa de PKG para este elemento.";
+    renderDownloads(); return;
+  }
+  try{
+    var a=document.createElement("a");
+    a.href=url; a.rel="noopener"; a.referrerPolicy="no-referrer"; a.download="";
+    document.body.appendChild(a); a.click(); a.remove();
+    d.state="descarga-iniciada"; d.progress=100; d.error="";
+    renderDownloads();
+    toast("Descarga iniciada en el navegador: "+it.name);
+  }catch(err){
+    d.state="error"; d.error="El navegador no pudo iniciar la descarga."; renderDownloads();
+  }
+}
 function startDownload(it,opts){
   opts=opts||{};
   var d=state.downloads[it.id];
-  if(d && (d.state==="descargando"||d.state==="instalando")){
-    if(!opts.silent) toast(it.name+" ya está en la cola");
-    if(!opts.noGoto) gotoCat("descargas"); return;
+  if(d&&d.state==="descarga-iniciada"){
+    if(!opts.silent) toast("Comprueba las descargas del navegador para "+it.name);
+    if(!opts.noGoto) gotoCat("descargas");
+    return;
   }
-  state.downloads[it.id]={item:it,progress:0,state:"en cola",timer:null,
-    mode:state.settings.mode,
-    origin:downloadOriginLabel()};
-  if(!opts.silent) toast(it.name+(updateStatus(it).key==="update"?" · actualización":"")+(state.settings.mode==="manual"
-    ?" en cola · descarga manual desde GitHub Releases"
-    :" en cola · instalación automática vía GoldHEN"));
-  renderDownloads(); pumpQueue(); if(!opts.noGoto) gotoCat("descargas");
+  d=state.downloads[it.id]={item:it,progress:0,state:"en cola",timer:null,
+    mode:"manual",origin:downloadOriginLabel(),error:""};
+  renderDownloads(); triggerPkgDownload(d);
+  if(!opts.noGoto) gotoCat("descargas");
 }
-function pumpQueue(){
-  var active=Object.keys(state.downloads).some(function(id){
-    var s=state.downloads[id].state; return s==="descargando"||s==="instalando"; });
-  if(active) return;
-  var nextId=Object.keys(state.downloads).filter(function(id){
-    return state.downloads[id].state==="en cola"; })[0];
-  if(!nextId) return;
-  var d=state.downloads[nextId];
-  d.state="descargando"; renderDownloads();
-  d.timer=setInterval(function(){
-    d.progress+=Math.random()*9+4;
-    if(d.progress>=70 && d.state==="descargando" && d.mode!=="manual"){ d.state="instalando"; }
-    if(d.progress>=100){
-      d.progress=100; clearInterval(d.timer);
-      d.state = d.mode==="manual" ? "listo-manual" : "completado";
-      state.installed[d.item.id]=catalogVersion(d.item)||"—";
-      d.item.installed=true; renderUpdates(); updateRail();
-      if(state.cat==="actualizaciones") render();
-      toast(d.mode==="manual"
-        ? d.item.name+" descargada · lista para instalación manual (simulación)"
-        : d.item.name+" instalada en tu PS4 (simulación)");
-      renderDownloads(); pumpQueue(); return;
-    }
-    renderDownloads();
-  },420);
-}
+function pumpQueue(){}
 function cancelDownload(id){
   var d=state.downloads[id]; if(!d) return;
-  clearInterval(d.timer); d.state="cancelado"; renderDownloads(); pumpQueue();
+  d.state=d.state==="en cola"?"cancelado":"no-cancelable";
+  renderDownloads();
 }
 function retryDownload(id){
   var d=state.downloads[id]; if(!d) return;
-  d.progress=0; d.state="en cola"; renderDownloads(); pumpQueue();
+  d.state="en cola"; d.error=""; triggerPkgDownload(d);
 }
 function removeDownload(id){ cancelDownload(id); delete state.downloads[id]; renderDownloads(); }
 
@@ -1263,26 +1255,25 @@ function renderDownloads(){
   $("dlModeNote").innerHTML="Modo actual: <b>"+(state.settings.mode==="manual"
     ?"✋ Manual</b> — descarga de GitHub Releases (o fuente oficial) y tú instalas en Package Installer."
     :"⚡ Automática</b> — descarga de GitHub Releases (o fuente oficial) e instala vía GoldHEN RPI.")
-    +" Servidor externo: <b>"+esc(downloadOriginLabel())+"</b>. Cámbialo en <b>Ajustes</b> (L1/R1).";
+    +" La instalación automática no se marca como completada: requiere integrar y verificar un receptor RPI compatible.";
   $("dlList").innerHTML=ids.map(function(id){
     var d=state.downloads[id], it=d.item, pct=Math.round(d.progress);
     var label={ "en cola":"En cola…",
-      "descargando":"Descargando desde "+esc(d.origin||"la fuente oficial")+"… "+pct+"%",
-      "instalando":"Instalando en la PS4 vía GoldHEN (automática)… "+pct+"%",
-      "completado":'<span class="ok">✓ Instalado automáticamente · listo en el menú de tu PS4</span>',
-      "listo-manual":'<span class="ok">✓ Descargado · listo para instalación manual en Package Installer</span>',
-      "cancelado":'<span class="err">Cancelado</span>',
-      "error":'<span class="err">Error de conexión con la PS4</span>' }[d.state];
-    var barCls = (d.state==="completado"||d.state==="listo-manual")?"done"
-      :(d.state==="cancelado"||d.state==="error")?"error":"";
+      "descarga-iniciada":'<span class="ok">✓ Descarga iniciada en el navegador. Consulta el progreso en sus descargas.</span>',
+      "sin-enlace":'<span class="err">Sin enlace directo de PKG. Abre la fuente oficial.</span>',
+      "cancelado":'<span class="err">Cancelado antes de iniciar</span>',
+      "no-cancelable":'<span class="err">Cancela esta descarga desde el gestor del navegador.</span>',
+      "error":'<span class="err">'+esc(d.error||"No se pudo iniciar la descarga.")+'</span>' }[d.state]||"Estado desconocido";
+    var barCls=(d.state==="descarga-iniciada")?"done":(d.state==="cancelado"||d.state==="error"||d.state==="sin-enlace"||d.state==="no-cancelable")?"error":"";
+
     var actions="";
-    if(d.state==="descargando"||d.state==="instalando"||d.state==="en cola")
+    if(d.state==="en cola")
       actions='<button class="btn" data-dl="cancel" data-id="'+id+'">Cancelar</button>';
-    if(d.state==="cancelado"||d.state==="error")
+    if(d.state==="cancelado"||d.state==="error"||d.state==="sin-enlace")
       actions='<button class="btn btn-green" data-dl="retry" data-id="'+id+'">Reintentar</button>'
              +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
-    if(d.state==="completado"||d.state==="listo-manual")
-      actions='<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">Fuente oficial ↗</a>'
+    if(d.state==="descarga-iniciada"||d.state==="no-cancelable")
+      actions='<a class="btn" href="'+esc(it.downloadUrl||it.url)+'" target="_blank" rel="noopener">Abrir enlace ↗</a>'
              +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
     return '<div class="dl-item">'
       +'<div class="dl-ico" style="'+coverBg(it.hue)+'">'+esc(it.glyph)+'</div>'
@@ -1503,12 +1494,13 @@ function checkCatalog(){
       if(!en||typeof en!=="object") return;
       var ver=en.version||en.version_catalogo||en.ver||null;
       if(!ver&&en.tamano){ var mm=String(en.tamano).match(/v\s*([0-9]+(?:\.[0-9]+)*)/i); if(mm) ver=mm[1]; }
-      if(!ver) return;
-      ver=String(ver).replace(/^v/i,"");
       var match=CATALOG.filter(function(it){
         return (en.id&&it.id===en.id)||norm(it.name)===norm(en.nombre||en.name||"");
       })[0];
-      if(match) state.remoteVersions[match.id]=ver;
+      if(match){
+        match.downloadUrl=/^https:\/\//i.test(String(en.download_url||""))?String(en.download_url):"";
+        if(ver) state.remoteVersions[match.id]=String(ver).replace(/^v/i,"");
+      }
     });
     var now=new Date();
     state.catalogCheckedAt=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
