@@ -1211,8 +1211,11 @@ function triggerPkgDownload(d){
     d.error="El catálogo no proporciona una URL directa de PKG para este elemento.";
     renderDownloads(); return;
   }
-  d.state="resolviendo-enlace"; renderDownloads();
-  var resolveUrl=/^https:\/\/api\.github\.com\/repos\/[^/]+\/[^/]+\/releases\/assets\/\d+/.test(url)
+  // Abrir la pestaña durante el gesto del usuario evita bloqueos tras la petición a GitHub.
+  var downloadWindow=window.open("about:blank","_blank");
+  d.state="resolviendo-enlace"; d.error=""; renderDownloads();
+  var isAsset=url.indexOf("https://api.github.com/repos/")===0 && url.indexOf("/releases/assets/")>0;
+  var resolveUrl=isAsset
     ?fetch(url,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
        if(!r.ok) throw new Error("GitHub API HTTP "+r.status);
        return r.json();
@@ -1222,13 +1225,18 @@ function triggerPkgDownload(d){
      })
     :Promise.resolve(url);
   resolveUrl.then(function(downloadUrl){
-    var a=document.createElement("a");
-    a.href=downloadUrl; a.rel="noopener"; a.referrerPolicy="no-referrer";
-    document.body.appendChild(a); a.click(); a.remove();
-    d.state="descarga-iniciada"; d.progress=0; d.error="";
-    d.resolvedUrl=downloadUrl; renderDownloads();
-    toast("Descarga enviada al navegador: "+it.name);
+    d.resolvedUrl=downloadUrl; d.progress=0; d.error="";
+    if(downloadWindow&&!downloadWindow.closed){
+      downloadWindow.location.href=downloadUrl;
+      d.state="descarga-iniciada";
+      toast("Enlace de descarga abierto para "+it.name);
+    }else{
+      d.state="enlace-listo";
+      toast("Pulsa «Abrir descarga» para "+it.name);
+    }
+    renderDownloads();
   }).catch(function(err){
+    if(downloadWindow&&!downloadWindow.closed) downloadWindow.close();
     d.state="error"; d.error="No se pudo resolver el enlace: "+String(err.message||err);
     renderDownloads();
   });
@@ -1236,7 +1244,7 @@ function triggerPkgDownload(d){
 function startDownload(it,opts){
   opts=opts||{};
   var d=state.downloads[it.id];
-  if(d&&(d.state==="descarga-iniciada"||d.state==="resolviendo-enlace")){
+  if(d&&(d.state==="descarga-iniciada"||d.state==="enlace-listo"||d.state==="resolviendo-enlace")){
     if(!opts.silent) toast("Comprueba las descargas del navegador para "+it.name);
     if(!opts.noGoto) gotoCat("descargas");
     return;
@@ -1284,7 +1292,7 @@ function renderDownloads(){
     if(d.state==="cancelado"||d.state==="error"||d.state==="sin-enlace")
       actions='<button class="btn btn-green" data-dl="retry" data-id="'+id+'">Reintentar</button>'
              +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
-    if(d.state==="descarga-iniciada"||d.state==="no-cancelable")
+    if(d.state==="descarga-iniciada"||d.state==="enlace-listo"||d.state==="no-cancelable")
       actions='<a class="btn" href="'+esc(it.downloadUrl||it.url)+'" target="_blank" rel="noopener">Abrir enlace ↗</a>'
              +'<button class="btn" data-dl="remove" data-id="'+id+'">Quitar</button>';
     return '<div class="dl-item">'
