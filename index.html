@@ -1250,7 +1250,7 @@ function startDownload(it,opts){
     return;
   }
   d=state.downloads[it.id]={item:it,progress:0,state:"en cola",timer:null,
-    mode:state.settings.mode,origin:downloadOriginLabel(),error:""};
+    mode:"manual",origin:downloadOriginLabel(),error:""};
   renderDownloads(); triggerPkgDownload(d);
   if(!opts.noGoto) gotoCat("descargas");
 }
@@ -1279,6 +1279,7 @@ function renderDownloads(){
     var d=state.downloads[id], it=d.item, pct=Math.round(d.progress);
     var label={ "en cola":"En cola…",
       "resolviendo-enlace":"Preparando enlace de descarga…",
+      "enlace-listo":'<span class="ok">Enlace preparado. Pulsa «Abrir descarga».</span>',
       "descarga-iniciada":'<span class="ok">✓ Descarga enviada al navegador. Consulta el progreso en sus descargas.</span>',
       "sin-enlace":'<span class="err">Sin enlace directo de PKG. Abre la fuente oficial.</span>',
       "cancelado":'<span class="err">Cancelado antes de iniciar</span>',
