@@ -1315,7 +1315,7 @@ $("testConn").addEventListener("click",function(){
   var ip=$("ps4ip").value.trim(), port=$("ps4port").value.trim()||"12800";
   var octets=ip.split(".").map(Number);
   if(octets.length!==4||octets.some(function(n){return !Number.isInteger(n)||n<0||n>255;})||
-     !/^\\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){
+     !/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){
     $("connNote").textContent="Revisa la IP (por ejemplo 192.168.1.50) y el puerto (normalmente 12800).";
     return;
   }
