@@ -507,9 +507,9 @@ section.block{scroll-margin-top:160px}
   <!-- ===== Descargas ===== -->
   <section class="block" id="descargas">
     <h2>Descargas e instalación</h2>
-    <p class="sub">Con <b>Remote Package Installer</b> abierto en tu PS4, esta sección puede comprobar la conexión
-      por la red local. El puerto habitual es <b>12800</b>. La prueba solo consulta el estado de una aplicación;
-      no instala ni descarga ningún paquete.</p>
+    <p class="sub">Con <b>Remote PKG Installer NextGen</b> abierto en tu PS4, esta sección consulta su API v2:
+      sistema, almacenamiento y trabajos. El puerto habitual es <b>12800</b>. Estas comprobaciones son de solo lectura;
+      no instalan ni descargan ningún paquete.</p>
     <div class="panel">
       <div class="conn">
         <label class="field">IP de tu PS4 en casa
@@ -518,10 +518,10 @@ section.block{scroll-margin-top:160px}
         <label class="field">Puerto RPI
           <input id="ps4port" inputmode="numeric" value="12800" style="width:110px">
         </label>
-        <button class="btn" id="testConn">Comprobar conexión</button>
+        <button class="btn" id="testConn">Comprobar NextGen</button>
       </div>
       <p class="note" id="connNote">La IP la ves en la PS4 en <b>Ajustes → Red → Ver estado de conexión</b>.
-        La prueba envía una consulta segura a RPI; no inicia instalaciones.</p>
+        Se consultarán <b>/api/v2/system</b>, <b>/api/v2/storage</b> y <b>/api/v2/jobs</b>. No se envía ninguna orden de instalación.</p>
       <p class="note" id="dlModeNote" style="margin-top:14px"></p>
       <div id="dlList"></div>
       <p class="note" id="dlEmpty">La cola está vacía. Pulsa <b>Instalar</b> en cualquier app o juego y aparecerá aquí con su progreso.</p>
@@ -1315,29 +1315,43 @@ $("testConn").addEventListener("click",function(){
   var ip=$("ps4ip").value.trim(), port=$("ps4port").value.trim()||"12800";
   var octets=ip.split(".").map(Number);
   if(octets.length!==4||octets.some(function(n){return !Number.isInteger(n)||n<0||n>255;})||
-     !/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){
-    $("connNote").innerHTML="Revisa la IP (por ejemplo <b>192.168.1.50</b>) y el puerto (normalmente <b>12800</b>).";
+     !/^\\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){
+    $("connNote").textContent="Revisa la IP (por ejemplo 192.168.1.50) y el puerto (normalmente 12800).";
     return;
   }
-  var endpoint="http://"+ip+":"+Number(port)+"/api/is_exists";
-  $("connNote").textContent="Comprobando Remote Package Installer en "+ip+":"+port+"…";
-  fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},
-    body:JSON.stringify({title_id:"CUSA00000"}),cache:"no-store"})
-    .then(function(r){return r.text().then(function(body){
-      var data; try{data=JSON.parse(body);}catch(e){throw new Error("Respuesta no válida del instalador (HTTP "+r.status+").");}
-      if(!r.ok) throw new Error("RPI respondió con HTTP "+r.status+".");
-      if(data.status!=="success") throw new Error(data.error||"El servidor respondió, pero no aceptó la consulta.");
-      return data;
-    });})
-    .then(function(data){
-      $("connNote").innerHTML="<b>✓ RPI conectado.</b> La PS4 responde por el puerto "+esc(String(port))+
-        ". Prueba de consulta completada; no se ha instalado ni descargado nada.";
-      toast("Conexión RPI correcta");
+  var base="http://"+ip+":"+Number(port);
+  var button=$("testConn");
+  button.disabled=true;
+  $("connNote").textContent="Consultando sistema, almacenamiento y trabajos de NextGen…";
+  function getJson(path){
+    return fetch(base+path,{method:"GET",cache:"no-store"})
+      .then(function(r){return r.text().then(function(body){
+        var data; try{data=JSON.parse(body);}catch(e){throw new Error(path+" devolvió una respuesta no válida (HTTP "+r.status+").");}
+        if(!r.ok) throw new Error(path+" respondió con HTTP "+r.status+".");
+        if(data.status!=="success") throw new Error(data.error||("Falló la consulta "+path+"."));
+        return data.data||{};
+      });});
+  }
+  Promise.all([getJson("/api/v2/system"),getJson("/api/v2/storage"),getJson("/api/v2/jobs")])
+    .then(function(results){
+      var system=results[0], storage=results[1], jobs=results[2].jobs||[];
+      var free=Number(storage.free), total=Number(storage.total);
+      var version=String(system.version||"desconocida");
+      var jobCount=jobs.length;
+      var summary="<b>✓ NextGen conectado.</b> Versión: <b>"+esc(version)+"</b> · IP: <b>"+esc(String(system.ip||ip))+"</b> · Puerto: <b>"+esc(String(system.port||port))+"</b> · Trabajos: <b>"+jobCount+"</b>.";
+      if(Number.isFinite(free)&&Number.isFinite(total)&&total>0){
+        summary+="<br>Almacenamiento detectado: <b>"+esc(String(storage.free_hr||free+" bytes"))+" libres</b> de <b>"+esc(String(storage.total_hr||total+" bytes"))+"</b>.";
+      }else{
+        summary+="<br><b>⚠ NextGen informa de 0 B o no puede leer /data.</b> La consola puede tener espacio libre y aun así la API no detectarlo.";
+      }
+      $("connNote").innerHTML=summary+"<br>Comprobaciones de solo lectura completadas. No se ha iniciado ninguna instalación.";
+      toast("Diagnóstico NextGen completado");
     })
     .catch(function(err){
-      $("connNote").innerHTML="<b>No se pudo conectar.</b> "+esc(err.message||String(err))+
-        " Comprueba que Remote Package Installer está abierto en la PS4, que ambos dispositivos están en la misma red y que la IP es correcta.";
-    });
+      $("connNote").innerHTML="<b>No se pudo completar el diagnóstico.</b> "+esc(err.message||String(err))+
+        " Comprueba que NextGen sigue abierto y que el navegador permite acceder a la IP local.";
+    })
+    .finally(function(){button.disabled=false;});
 });
 
 /* ===== Navegación / filtros ===== */
