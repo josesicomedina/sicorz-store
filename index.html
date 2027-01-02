@@ -1240,17 +1240,75 @@ function triggerPkgDownload(d){
     renderDownloads();
   });
 }
+function triggerRemoteInstall(d){
+  var it=d.item, url=it.downloadUrl;
+  if(!url){
+    d.state="sin-enlace"; d.error="El catálogo no proporciona una URL directa de PKG.";
+    renderDownloads(); return;
+  }
+  var ip=$("ps4ip").value.trim(), port=$("ps4port").value.trim()||"12800";
+  var base="http://"+ip+":"+Number(port);
+  d.state="comprobando-ps4"; d.error=""; renderDownloads();
+  fetch(base+"/api/v2/storage",{method:"GET",cache:"no-store"})
+    .then(function(r){return r.json().then(function(x){
+      if(!r.ok||x.status!=="success") throw new Error((x&&x.error)||"No se pudo consultar el almacenamiento de NextGen.");
+      return x.data||{};
+    });})
+    .then(function(storage){
+      var free=Number(storage.free), total=Number(storage.total);
+      if(!Number.isFinite(free)||!Number.isFinite(total)||free<=0||total<=0)
+        throw new Error("NextGen informa 0 B de almacenamiento. No se ha enviado ninguna instalación.");
+      var isAsset=url.indexOf("https://api.github.com/repos/")===0&&url.indexOf("/releases/assets/")>0;
+      return (isAsset
+        ?fetch(url,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
+           if(!r.ok) throw new Error("GitHub API HTTP "+r.status);
+           return r.json();
+         }).then(function(data){
+           if(!data.browser_download_url) throw new Error("GitHub no devolvió el enlace directo del PKG.");
+           return data.browser_download_url;
+         })
+        :Promise.resolve(url));
+    })
+    .then(function(downloadUrl){
+      d.resolvedUrl=downloadUrl;
+      d.state="enviando-a-ps4"; renderDownloads();
+      return fetch(base+"/api/v2/install",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({url:downloadUrl}),
+        cache:"no-store"
+      }).then(function(r){return r.text().then(function(body){
+        var result; try{result=JSON.parse(body);}catch(e){throw new Error("Respuesta de instalación no válida (HTTP "+r.status+").");}
+        if(!r.ok||result.status!=="success") throw new Error((result&&result.error)||("NextGen rechazó la instalación (HTTP "+r.status+")."));
+        return result.data||{};
+      });});
+    })
+    .then(function(result){
+      d.remoteJobId=result.job_id;
+      d.state="enviado-a-ps4";
+      d.error="";
+      renderDownloads();
+      toast("NextGen aceptó el trabajo de "+it.name);
+    })
+    .catch(function(err){
+      d.state="error"; d.error=String(err.message||err);
+      renderDownloads();
+    });
+}
 function startDownload(it,opts){
   opts=opts||{};
   var d=state.downloads[it.id];
-  if(d&&(d.state==="descarga-iniciada"||d.state==="enlace-listo"||d.state==="resolviendo-enlace")){
-    if(!opts.silent) toast("Comprueba las descargas del navegador para "+it.name);
+  if(d&&(d.state==="descarga-iniciada"||d.state==="enlace-listo"||d.state==="resolviendo-enlace"||
+         d.state==="comprobando-ps4"||d.state==="enviando-a-ps4"||d.state==="enviado-a-ps4")){
+    if(!opts.silent) toast("Ya hay una acción iniciada para "+it.name);
     if(!opts.noGoto) gotoCat("descargas");
     return;
   }
   d=state.downloads[it.id]={item:it,progress:0,state:"en cola",timer:null,
-    mode:"manual",origin:downloadOriginLabel(),error:""};
-  renderDownloads(); triggerPkgDownload(d);
+    mode:state.settings.mode,origin:downloadOriginLabel(),error:""};
+  renderDownloads();
+  if(state.settings.mode==="manual") triggerPkgDownload(d);
+  else triggerRemoteInstall(d);
   if(!opts.noGoto) gotoCat("descargas");
 }
 function pumpQueue(){}
@@ -1272,14 +1330,17 @@ function renderDownloads(){
   $("dlEmpty").style.display=ids.length?"none":"";
   $("dlModeNote").innerHTML="Modo actual: <b>"+(state.settings.mode==="manual"
     ?"✋ Manual</b> — descarga real en el navegador; después instala desde Package Installer."
-    :"⚡ Descarga</b> — archivo real en el navegador; instalación automática aún no conectada.")
+    :"⚡ Automática</b> — envía el PKG a NextGen; se bloquea si la API informa almacenamiento cero.")
     +" No se informa de una instalación completada: esta versión solo inicia la descarga real del archivo.";
   $("dlList").innerHTML=ids.map(function(id){
     var d=state.downloads[id], it=d.item, pct=Math.round(d.progress);
     var label={ "en cola":"En cola…",
       "resolviendo-enlace":"Preparando enlace de descarga…",
+      "comprobando-ps4":"Comprobando almacenamiento de la PS4…",
+      "enviando-a-ps4":"Enviando solicitud a NextGen…",
+      "enviado-a-ps4":'<span class="ok">✓ NextGen aceptó el trabajo. Comprueba el panel de la PS4 para ver la transferencia.</span>',
       "enlace-listo":'<span class="ok">Enlace preparado. Pulsa «Abrir descarga».</span>',
-      "descarga-iniciada":'<span class="ok">✓ Descarga enviada al navegador. Consulta el progreso en sus descargas.</span>',
+      "descarga-iniciada":'<span class="ok">✓ Descarga enviada al navegador. Consulta las descargas del navegador.</span>',
       "sin-enlace":'<span class="err">Sin enlace directo de PKG. Abre la fuente oficial.</span>',
       "cancelado":'<span class="err">Cancelado antes de iniciar</span>',
       "no-cancelable":'<span class="err">Cancela esta descarga desde el gestor del navegador.</span>',
