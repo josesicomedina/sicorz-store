@@ -1247,6 +1247,11 @@ function triggerRemoteInstall(d){
     renderDownloads(); return;
   }
   var ip=$("ps4ip").value.trim(), port=$("ps4port").value.trim()||"12800";
+  var octets=ip.split(".").map(Number);
+  if(octets.length!==4||octets.some(function(n){return !Number.isInteger(n)||n<0||n>255;})||
+     !/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){
+    d.state="error"; d.error="Revisa la IP de la PS4 y el puerto 12800."; renderDownloads(); return;
+  }
   var base="http://"+ip+":"+Number(port);
   d.state="comprobando-ps4"; d.error=""; renderDownloads();
   fetch(base+"/api/v2/storage",{method:"GET",cache:"no-store"})
