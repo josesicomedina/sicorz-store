@@ -1319,7 +1319,8 @@ function cancelDownload(id){
 }
 function retryDownload(id){
   var d=state.downloads[id]; if(!d) return;
-  d.state="en cola"; d.error=""; triggerPkgDownload(d);
+  d.state="en cola"; d.error=""; renderDownloads();
+  if(d.mode==="manual") triggerPkgDownload(d); else triggerRemoteInstall(d);
 }
 function removeDownload(id){ cancelDownload(id); delete state.downloads[id]; renderDownloads(); }
 
